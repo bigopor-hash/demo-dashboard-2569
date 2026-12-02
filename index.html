@@ -58,6 +58,14 @@ main>section{margin-bottom:42px;scroll-margin-top:22px}.section-head{display:fle
 .timing-axis{margin-left:115px;color:var(--muted);font-size:11px}.timing-axis>div{grid-column:2;display:flex;justify-content:space-between}
 .timing-shares{display:grid;gap:12px;margin-top:14px}.timing-share-label{display:flex;justify-content:space-between;gap:0 10px;flex-wrap:wrap;font-size:13px;margin-bottom:4px}.timing-share-label strong{font-variant-numeric:tabular-nums}
 @media(max-width:620px){.timing-month{grid-template-columns:minmax(0,1fr);gap:6px}.timing-month small{display:inline-block}.timing-axis{margin-left:0}}
+.split{align-items:start}
+.bar-row{grid-template-columns:clamp(106px,13vw,156px) minmax(0,1fr) 27px;gap:9px}
+.bar-row>span:first-child,.sales-chart-row>span:first-child{overflow-wrap:anywhere}
+.sales-chart-row{grid-template-columns:clamp(100px,11vw,144px) minmax(0,1fr) 22px}
+.chart-pair{display:grid;gap:16px;min-width:0}.november-charts{grid-template-columns:minmax(0,1fr) minmax(0,1.28fr)}
+#november-products .track{height:12px}#november-products{gap:9px}
+.timing-month .bar-row{grid-template-columns:65px minmax(0,1fr) 24px;gap:8px}
+@media(max-width:700px){.november-charts{grid-template-columns:minmax(0,1fr)}.bar-row{grid-template-columns:108px minmax(0,1fr) 24px}}
 </style>
 </head>
 <body>
@@ -97,11 +105,13 @@ main>section{margin-bottom:42px;scroll-margin-top:22px}.section-head{display:fle
   <div class="section-head"><div><h2 id="november-title">งานติดตั้งทดลองเดือนพฤศจิกายน</h2><p>สถานะงานตามตารางต้นทาง · ตัวเลข กราฟ และ CSV ใช้รายการที่แสดงตามตัวกรอง</p></div><span class="period">พ.ย. 2569</span></div>
   <div id="november-controls" class="panel monthly-controls skip-print"></div>
   <div id="november-metrics" class="metrics"></div>
-  <div class="split">
-    <article class="panel"><h3>สัดส่วนรถตามกลุ่มสินค้า</h3><div id="november-mix"></div></article>
-    <article class="panel monthly-status"><h3>สถานะงานติดตั้งทดลอง</h3><div id="november-status"></div></article>
+  <div class="split november-charts">
+    <div class="chart-pair">
+      <article class="panel"><h3>สัดส่วนรถตามกลุ่มสินค้า</h3><div id="november-mix"></div></article>
+      <article class="panel monthly-status"><h3>สถานะงานติดตั้งทดลอง</h3><div id="november-status"></div></article>
+    </div>
+    <article class="panel"><h3>จำนวนรถตามรุ่นสินค้า</h3><p class="sub">หน่วย คัน</p><div id="november-products" class="bars"></div></article>
   </div>
-  <article class="panel"><h3>จำนวนรถตามรุ่นสินค้า</h3><p class="sub">หน่วย คัน</p><div id="november-products" class="bars"></div></article>
   <article class="panel detail"><h3>รายละเอียดงานติดตั้งทดลอง</h3><div id="november-detail"></div><p class="note">ชื่อบริษัทใช้รูปแบบย่อตามไฟล์ต้นทาง</p></article>
 </section>
 <section id="overdue" role="tabpanel" aria-labelledby="overdue-title tab-overdue" hidden>
