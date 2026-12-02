@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="th">
+<html lang="th" data-database="vercel-pages" data-database-url="https://vercel-api-seven-mu.vercel.app/api/reports">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -74,6 +74,12 @@ main>section{margin-bottom:42px;scroll-margin-top:22px}.section-head{display:fle
 .purchase-example{border-top:3px solid #087b68}.purchase-example[data-case="budget"]{border-top-color:#a75017}.purchase-example p{margin:4px 0 0;color:var(--muted);font-size:13px}.purchase-example svg{display:block;width:100%;max-width:360px;height:auto;margin:7px auto 0}.purchase-example svg text{fill:var(--ink);font:16px Tahoma,sans-serif}
 @media(max-width:610px){.purchase-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.purchase-table tbody tr{display:grid;grid-template-columns:minmax(0,1fr);padding:10px 0;border-bottom:1px solid var(--line)}.purchase-table tbody th,.purchase-table tbody td{width:auto;padding:4px 0;border:0}.purchase-cell-caption{display:block;font-size:12px;color:var(--muted);font-weight:650}}
 @media print{.purchase-example,.purchase-table{break-inside:avoid}.purchase-example svg{max-width:285px}}
+.period-tools{margin-bottom:19px;padding:13px 16px}.period-toolbar{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:end}.period-toolbar label{display:grid;gap:3px;font-size:12px;font-weight:650;color:var(--muted)}
+.period-toolbar select,.period-toolbar input{padding:7px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);max-width:100%;font-size:13px}
+.period-tools details{margin-top:9px}.period-tools summary{font-weight:650;cursor:pointer}.period-tools .period-toolbar{margin-top:10px}.period-tools .note{margin:7px 0 0}
+.period-status{margin:7px 0 0;color:var(--teal);font-size:13px}.period-status.error{color:var(--red)}.empty-period{margin:0;color:var(--muted)}
+.period-empty>:not(.section-head):not(.empty-period){display:none!important}
+@media(max-width:610px){.period-toolbar label{max-width:100%}.period-tools .btn{white-space:normal}}
 </style>
 </head>
 <body>
@@ -86,19 +92,37 @@ main>section{margin-bottom:42px;scroll-margin-top:22px}.section-head{display:fle
 <aside class="side"><nav aria-label="เลือกหัวข้อรายงาน" role="tablist" aria-orientation="vertical">
   <button id="tab-annual" type="button" role="tab" aria-controls="annual" aria-selected="true" tabindex="0">ภาพรวมประจำปี</button>
   <button id="tab-timing" type="button" role="tab" aria-controls="timing" aria-selected="false" tabindex="-1">คำขอเปิดงาน</button>
-  <button id="tab-november" type="button" role="tab" aria-controls="november" aria-selected="false" tabindex="-1">งานติดตั้ง พ.ย.</button>
+  <button id="tab-november" type="button" role="tab" aria-controls="november" aria-selected="false" tabindex="-1">งานติดตั้ง</button>
   <button id="tab-overdue" type="button" role="tab" aria-controls="overdue" aria-selected="false" tabindex="-1">งานเกินกำหนด</button>
   <button id="tab-removal" type="button" role="tab" aria-controls="removal" aria-selected="false" tabindex="-1">งานถอดอุปกรณ์</button>
   <button id="tab-closed" type="button" role="tab" aria-controls="closed" aria-selected="false" tabindex="-1">ผลการขาย</button>
   <button id="tab-criteria" type="button" role="tab" aria-controls="criteria" aria-selected="false" tabindex="-1">เกณฑ์การตัดสินใจซื้อ</button>
 </nav><p class="side-note">เลือกหัวข้อเพื่อดูรายละเอียด</p></aside>
 <main>
+<div class="panel period-tools skip-print" aria-label="จัดการข้อมูลรายเดือน">
+  <div class="period-toolbar">
+    <label>เดือนของรายงาน<select id="report-period"></select></label>
+    <button class="btn" id="export-period-csv" type="button">ส่งออก CSV หน้านี้</button>
+    <button class="btn" id="import-period-csv" type="button">นำเข้า CSV หน้านี้</button>
+    <input id="period-csv-file" type="file" accept=".csv,text/csv" hidden>
+  </div>
+  <details><summary>จัดการเดือนและสำรองข้อมูล</summary>
+    <div class="period-toolbar"><label>เดือนใหม่<input id="new-report-period" type="month" min="1900-01" max="9999-12"></label><button class="btn" id="create-report-period" type="button">เพิ่มเดือนใหม่</button><button class="btn" id="download-report-backup" type="button">สำรองทุกเดือน (JSON)</button><button class="btn" id="restore-report-backup" type="button">นำเข้าข้อมูลสำรอง (JSON)</button><input id="period-json-file" type="file" accept=".json,application/json" hidden></div>
+    <p class="note">เลือกเดือนและแท็บก่อนนำเข้า ใช้ CSV ที่ส่งออกจากแถบนี้เป็นแบบกรอกข้อมูล แล้วบันทึกเป็น UTF-8 ข้อมูลที่นำเข้าจะบันทึกในฐานข้อมูลหลังเชื่อมต่อ ใช้ JSON สำหรับสำรองทุกเดือน</p>
+    <p id="period-csv-guide" class="note"></p>
+  </details>
+  <details id="database-tools" hidden><summary>ฐานข้อมูลส่วนกลาง</summary>
+    <form class="period-toolbar" id="connect-database"><label>รหัสเข้าถึงฐานข้อมูล<input id="database-key" type="password" autocomplete="off" required></label><button class="btn" type="submit">เชื่อมต่อ</button><button class="btn" id="disconnect-database" type="button" hidden>ตัดการเชื่อมต่อ</button></form>
+    <p class="note" id="database-state">เชื่อมต่อก่อนแก้ไข เพื่อให้ข้อมูลที่นำเข้าใช้งานร่วมกันได้</p>
+  </details>
+  <p class="period-status" id="report-status" role="status" aria-live="polite" hidden></p>
+</div>
 <section id="annual" role="tabpanel" aria-labelledby="annual-title tab-annual">
   <div class="section-head"><div><h2 id="annual-title">ภาพรวมงานติดตั้งทดลอง</h2><p>ขนาดงาน DEMO และสินค้าที่มีการทดลองมากที่สุด</p></div><span class="period">ประจำปี 2569</span></div>
   <div id="annual-metrics" class="metrics"></div>
-  <p class="rollup">ฝ่ายขายที่เกี่ยวข้อง <b>25 คน</b> · รถเฉลี่ย <b>1.65 คันต่อลูกค้า</b> (142 ÷ 86)</p>
+  <p class="rollup" id="annual-rollup"></p>
   <div class="split wide-left">
-    <article class="panel"><h3>สินค้า DEMO ที่มีจำนวนรถสูงสุด</h3><p class="sub">10 อันดับ · หน่วย คัน</p><div class="bars" id="annual-products"></div><p class="note">10 อันดับรวม 119 คัน จากทั้งหมด 142 คัน (83.80%) · สินค้าและระบบอื่นรวม 23 คัน</p></article>
+    <article class="panel"><h3>สินค้า DEMO ที่มีจำนวนรถสูงสุด</h3><p class="sub">สูงสุด 10 อันดับ · หน่วย คัน</p><div class="bars" id="annual-products"></div><p class="note" id="annual-products-note"></p></article>
     <article class="panel"><h3>ฝ่ายขายที่มีจำนวนรถทดลองสูงสุด</h3><p class="sub">5 อันดับ · หน่วย คัน</p><div class="bars" id="annual-sales"></div><div class="chart-divider"><h4>สัดส่วนรถทดลองของฝ่ายขาย</h4><div id="annual-sales-share"></div></div></article>
   </div>
 </section>
@@ -107,7 +131,7 @@ main>section{margin-bottom:42px;scroll-margin-top:22px}.section-head{display:fle
   <div class="metrics three" id="timing-metrics"></div>
   <div class="split wide-left" id="timing-split">
     <article class="panel"><h3>จำนวนคำขอแยกตามช่วงของเดือน</h3><div id="timing-legend" class="legend"></div><div id="timing-bars"></div><div id="timing-axis" class="timing-axis" aria-hidden="true"></div><p class="note">หน่วย รายการ</p></article>
-    <article class="panel"><h3>สัดส่วนช่วงเวลาขอเปิดงาน</h3><div id="timing-share-bars" class="timing-shares"></div><div class="chart-divider"><h4>ตารางเปรียบเทียบรายเดือน</h4><div class="table-wrap" tabindex="0" aria-label="ตารางรายละเอียดคำขอเปิดงาน" id="timing-table"></div><p class="note">รายการ 117 เปิดงานวันที่ 31 ส.ค. จึงนับในเดือนสิงหาคม ส่วนรายการเดือนกันยายน 1 รายการที่ไม่ระบุวันเปิดงานอยู่นอกฐาน 61 รายการ</p></div><div id="timing-share" class="chart-divider"></div></article>
+    <article class="panel"><h3>สัดส่วนช่วงเวลาขอเปิดงาน</h3><div id="timing-share-bars" class="timing-shares"></div><div class="chart-divider"><h4>ตารางเปรียบเทียบรายเดือน</h4><div class="table-wrap" tabindex="0" aria-label="ตารางรายละเอียดคำขอเปิดงาน" id="timing-table"></div><p class="note" id="timing-note" hidden></p></div><div id="timing-share" class="chart-divider"></div></article>
   </div>
 </section>
 <section id="november" role="tabpanel" aria-labelledby="november-title tab-november" hidden>
@@ -126,29 +150,29 @@ main>section{margin-bottom:42px;scroll-margin-top:22px}.section-head{display:fle
 <section id="overdue" role="tabpanel" aria-labelledby="overdue-title tab-overdue" hidden>
   <div class="section-head"><div><h2 id="overdue-title">งานติดตั้งทดลองเกินกำหนด</h2><p>สถานะตามรายงานต้นทาง ระยะเวลาที่แสดงคืออายุการติดตั้งโดยประมาณ</p></div><span class="period">ณ 1 ธ.ค. 2569</span></div>
   <div class="metrics" id="overdue-metrics"></div>
-  <div class="priority"><strong>กลุ่มที่ติดตั้งตั้งแต่ 6 เดือนขึ้นไปมี 5 คัน ใน 2 บริษัท</strong><p>บริษัท ทีพีไอ โพลีน จำกัด 2 คัน (คุณนิลุบล) และ Lao Brewery Co., Ltd 3 คัน (คุณปภาวี)</p></div>
+  <div class="priority" id="overdue-priority"><strong></strong><p></p></div>
   <div class="split">
     <article class="panel"><h3>ช่วงระยะเวลาที่ติดตั้งอุปกรณ์</h3><div id="overdue-age-share"></div><div class="table-wrap" tabindex="0" aria-label="ตารางช่วงระยะเวลาติดตั้ง" id="overdue-aging"></div><p class="note">รายงานต้นทางระบุระยะเวลาติดตั้ง ส่วนจำนวนวันที่เกินกำหนดยังไม่มีข้อมูล</p></article>
-    <article class="panel"><h3>รถเกินกำหนดตามฝ่ายขาย</h3><p class="sub">11 ผู้รับผิดชอบ · หน่วย คัน</p><div class="bars" id="overdue-sales"></div></article>
+    <article class="panel"><h3>รถเกินกำหนดตามฝ่ายขาย</h3><p class="sub" id="overdue-sales-note"></p><div class="bars" id="overdue-sales"></div></article>
   </div>
   <article class="panel detail"><h3>รายละเอียดรายบริษัท</h3><p class="sub">เรียงตามระยะเวลาติดตั้งจากนานไปน้อย</p><div id="overdue-detail"></div></article>
 </section>
 <section id="removal" role="tabpanel" aria-labelledby="removal-title tab-removal" hidden>
-  <div class="section-head"><div><h2 id="removal-title">งานถอดอุปกรณ์</h2><p>สถานะการถอดตามรายงานเดือนพฤศจิกายน · กราฟและสัดส่วนใช้จำนวนรถ</p></div><span class="period">พ.ย. 2569</span></div>
+  <div class="section-head"><div><h2 id="removal-title">งานถอดอุปกรณ์</h2><p>สถานะการถอดตามเดือนรายงาน · กราฟและสัดส่วนใช้จำนวนรถ</p></div><span class="period">พ.ย. 2569</span></div>
   <div class="metrics" id="removal-metrics"></div>
   <div class="split">
-    <article class="panel"><h3>สถานะการถอดอุปกรณ์</h3><div id="removal-status-share"></div><div class="table-wrap" tabindex="0" aria-label="ตารางสถานะถอดอุปกรณ์" id="removal-status"></div><p class="note">รถในรายงานแบ่งเป็น MDVR 21 คัน และ GPS 5 คัน ครอบคลุม 9 รุ่นสินค้า</p></article>
+    <article class="panel"><h3>สถานะการถอดอุปกรณ์</h3><div id="removal-status-share"></div><div class="table-wrap" tabindex="0" aria-label="ตารางสถานะถอดอุปกรณ์" id="removal-status"></div><p class="note" id="removal-models-note"></p></article>
     <article class="panel"><h3>จำนวนรถตามรุ่นสินค้า</h3><p class="sub">หน่วย คัน</p><div class="bars" id="removal-models"></div></article>
   </div>
   <article class="panel detail"><h3>สถานะการถอดตามฝ่ายขาย</h3><div class="table-wrap" tabindex="0" aria-label="ตารางงานถอดตามฝ่ายขาย" id="removal-sales"></div></article>
   <article class="panel detail"><h3>รายละเอียดงานถอดอุปกรณ์</h3><div id="removal-detail"></div></article>
 </section>
 <section id="closed" role="tabpanel" aria-labelledby="closed-title tab-closed" hidden>
-  <div class="section-head"><div><h2 id="closed-title">ผลการขายจากงานติดตั้งทดลอง</h2><p>รายงานผลของงานที่ปิดงานติดตั้งแล้ว และยอดขายที่เกิดขึ้นในปี 2569</p></div><span class="period">ประจำปี 2569</span></div>
+  <div class="section-head"><div><h2 id="closed-title">ผลการขายจากงานติดตั้งทดลอง</h2><p>ผลของงานที่ปิดงานติดตั้งแล้วและยอดขายในรอบรายงาน</p></div><span class="period">ประจำปี 2569</span></div>
   <div class="metrics" id="closed-metrics"></div>
   <div class="split">
-    <article class="panel"><h3>สัดส่วนผลการปิดการขาย</h3><p class="sub">ฐานเฉพาะงานที่ทราบผลแล้ว 67 งาน</p><div id="outcome-graph"></div><p class="note">งานรอติดตามผล 21 งานอยู่นอกฐานคำนวณอัตราปิดการขาย จาก 88 งานในรายงานผลขาย</p></article>
-    <article class="panel"><h3>ยอดขายที่เกิดขึ้นในปี 2569</h3><div id="revenue-graph"></div></article>
+    <article class="panel"><h3>สัดส่วนผลการปิดการขาย</h3><p class="sub" id="outcome-base"></p><div id="outcome-graph"></div><p class="note" id="outcome-note"></p></article>
+    <article class="panel"><h3 id="revenue-title">ยอดขายที่เกิดขึ้นในรอบรายงาน</h3><div id="revenue-graph"></div></article>
   </div>
   <article class="panel" style="margin-top:18px"><h3>ผลลัพธ์จำแนกตามฝ่ายขาย</h3><p class="sub" id="sales-chart-summary"></p><div class="legend" id="sales-chart-legend"></div><div class="sales-chart" id="sales-chart"></div><p class="note" id="sales-chart-scale"></p></article>
   <article class="panel detail"><h3>รายละเอียดผลการขายตามฝ่ายขาย</h3><p class="sub">เรียงตามจำนวนงานติดตามผล แล้วตามจำนวนงานทั้งหมด · ข้อมูลต้นทางแจกแจงถึงระดับฝ่ายขาย</p><div id="closed-detail"></div></article>
@@ -181,8 +205,175 @@ main>section{margin-bottom:42px;scroll-margin-top:22px}.section-head{display:fle
 <script>
 'use strict';
 
+const reportModel = (() => {
+  const format = 'dtc-demo-monthly';
+  const version = 1;
+  const limit = 2_000_000;
+  const basePeriod = '2026-11';
+  const defaultCriteria = [
+    ['work', 'ตอบโจทย์การทำงาน', 'ระบบตอบสนองความต้องการและแก้ปัญหาการทำงานของลูกค้าได้', 'ระบบไม่สามารถแก้ปัญหาหลักหรือไม่ตอบโจทย์การใช้งานจริง'],
+    ['budget', 'ราคาและความคุ้มค่า', 'ค่าใช้จ่ายรวมอยู่ในงบ และลูกค้าเห็นว่าคุ้มกับผลที่ได้รับ', 'ค่าใช้จ่ายรวมเกินงบที่ลูกค้าอนุมัติ'],
+    ['sla', 'ความมั่นใจในบริการหลังการขาย', 'ผู้ให้บริการทำได้ตาม SLA ที่ลูกค้าต้องการ', 'ผู้ให้บริการทำตาม SLA ที่ลูกค้ากำหนดไม่ได้'],
+  ];
+  const metrics = ['vehicles','customers','jobs','models','salespeople'];
+  const groups = ['GPS','MDVR'];
+  const specs = {
+    annual: {headers:['type','label','count'], guide:'ภาพรวมประจำปี · type = metric, product หรือ sales · metric ใช้ vehicles, customers, jobs, models และ salespeople'},
+    timing: {headers:['type','month','early','middle','late','note'], guide:'คำขอเปิดงาน · type = month หรือ note · month ใช้ ค.ศ.-เดือน เช่น 2026-12 · early, middle, late คือ 1–10, 11–20 และ 21–สิ้นเดือน'},
+    november: {headers:['customer','installation_status','group','product','vehicles'], guide:'งานติดตั้ง · สถานะใช้ ดำเนินการอยู่ หรือ รอติดตั้ง · กลุ่มใช้ GPS หรือ MDVR'},
+    overdue: {headers:['type','company','sales','vehicles','product','installed_on','age','age_group'], guide:'งานเกินกำหนด · type = case หรือ snapshot · แถว snapshot ใส่วันที่ ค.ศ.-เดือน-วัน ใน installed_on · age_group 0 = ตั้งแต่ 6 เดือน, 1 = 3–<6, 2 = 2–<3, 3 = 1–<2, 4 = น้อยกว่า 1 เดือน'},
+    removal: {headers:['customer','sales','group','model','removal_status','vehicles'], guide:'งานถอด · สถานะใช้ ถอดแล้ว, รอถอด หรือ รอ PC นัดถอด · กลุ่มใช้ GPS หรือ MDVR'},
+    closed: {headers:['type','name','won','lost','followup','amount'], guide:'ผลการขาย · type = sales, revenue_current, revenue_previous หรือ scope · ยอดขายใส่ใน amount · scope ใส่ monthly หรือ annual ใน name'},
+    criteria: {headers:['dimension_id','dimension','opportunity','no_purchase'], guide:'ตารางเกณฑ์ · dimension_id ต้องมี work, budget และ sla อย่างละหนึ่งแถว'},
+  };
+  const validPeriod = value => typeof value === 'string' && /^(19\d\d|[2-9]\d{3})-(0[1-9]|1[0-2])$/.test(value);
+  const own = (object, key) => Object.hasOwn(object, key);
+  const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+  const requireValue = (condition, message) => { if (!condition) throw new Error(message); };
+  const text = (value, label) => {
+    requireValue(typeof value === 'string' && value.trim() && value.length <= 1000, `${label} ต้องมีข้อความไม่เกิน 1,000 ตัวอักษร`);
+    return value.trim();
+  };
+  const number = (value, label, max = 10_000_000, allowFraction = false) => {
+    const string = String(value).trim();
+    const pattern = allowFraction ? /^\d+(?:\.\d{1,2})?$/ : /^\d+$/;
+    const result = Number(string);
+    requireValue(pattern.test(string) && result <= max, `${label} ต้องเป็นตัวเลขตั้งแต่ 0 ถึง ${max}`);
+    return result;
+  };
+  const option = (value, values, label) => {
+    const chosen = String(value).trim();
+    requireValue(values.includes(chosen), `${label} ใช้ค่า ${values.join(' / ')}`);
+    return chosen;
+  };
+  const date = value => {
+    const input = String(value).trim();
+    const parsed = new Date(`${input}T00:00:00Z`);
+    requireValue(/^(19\d\d|[2-9]\d{3})-\d{2}-\d{2}$/.test(input) && Number.isFinite(parsed.valueOf()) && parsed.toISOString().slice(0,10) === input, 'วันที่ snapshot ใช้ ค.ศ.-เดือน-วัน เช่น 2026-12-31');
+    return input;
+  };
+
+  const normalizeRow = {
+    annual: ([type,label,value]) => [option(type,['metric','product','sales'],'type'), type.trim() === 'metric' ? option(label,metrics,'label') : text(label,'label'), number(value,'count')],
+    timing: ([type,month,early,middle,late,note]) => {
+      const kind = option(type,['month','note'],'type');
+      if (kind === 'note') return [kind,'','','','',text(note,'note')];
+      const period = optionPeriod(month);
+      return [kind,period,number(early,'early'),number(middle,'middle'),number(late,'late'),''];
+    },
+    november: ([customer,status,group,product,amount]) => [text(customer,'customer'),option(status,['ดำเนินการอยู่','รอติดตั้ง'],'installation_status'),option(group,groups,'group'),text(product,'product'),number(amount,'vehicles')],
+    overdue: ([type,company,sales,amount,product,installed,age,group]) => {
+      const kind = option(type,['case','snapshot'],'type');
+      return kind === 'snapshot' ? [kind,'','','','',date(installed),'',''] : [kind,text(company,'company'),text(sales,'sales'),number(amount,'vehicles'),text(product,'product'),text(installed,'installed_on'),text(age,'age'),number(group,'age_group',4)];
+    },
+    removal: ([customer,sales,group,model,status,amount]) => [text(customer,'customer'),text(sales,'sales'),option(group,groups,'group'),text(model,'model'),option(status,['ถอดแล้ว','รอถอด','รอ PC นัดถอด'],'removal_status'),number(amount,'vehicles')],
+    closed: ([type,name,won,lost,followup,amount]) => {
+      const kind = option(type,['sales','revenue_current','revenue_previous','scope'],'type');
+      if (kind === 'scope') return [kind,option(name,['annual','monthly'],'name'),'','','',''];
+      if (kind !== 'sales') return [kind,'','','','',number(amount,'amount',1_000_000_000_000,true)];
+      return [kind,text(name,'name'),number(won,'won'),number(lost,'lost'),number(followup,'followup'),''];
+    },
+    criteria: ([key,label,pass,fail]) => [option(key,['work','budget','sla'],'dimension_id'),text(label,'dimension'),text(pass,'opportunity'),text(fail,'no_purchase')],
+  };
+
+  function optionPeriod(value) {
+    const result = String(value).trim().replace(/^((?:19\d\d|[2-9]\d{3})-\d{2})-01$/, '$1');
+    requireValue(validPeriod(result), 'month ใช้ ค.ศ.-เดือน เช่น 2026-12');
+    return result;
+  }
+
+  function normalizeDataset(key, rows) {
+    requireValue(own(specs,key) && Array.isArray(rows) && rows.length <= 2500, 'รูปแบบข้อมูลไม่ถูกต้องหรือเกิน 2,500 แถวต่อหน้า');
+    const cleaned = rows.map((row, index) => {
+      try {
+        requireValue(Array.isArray(row) && row.length === specs[key].headers.length && row.every(value => ['string','number'].includes(typeof value)), 'จำนวนคอลัมน์หรือค่าข้อมูลไม่ตรงกับแบบ');
+        return normalizeRow[key](row);
+      } catch (error) { throw new Error(`แถว ${index + 2} · ${error.message}`); }
+    });
+    const indexed = new Set();
+    for (const row of cleaned) {
+      const lookup = ['annual','closed','timing'].includes(key) ? `${row[0]}:${row[1].toLowerCase()}` : key === 'criteria' ? row[0] : key === 'overdue' && row[0] === 'snapshot' ? 'snapshot' : null;
+      if (!lookup) continue;
+      requireValue(!indexed.has(lookup), `พบรายการซ้ำในช่องระบุรายการ: ${row[1] || row[0]}`);
+      indexed.add(lookup);
+    }
+    if (key === 'annual') {
+      requireValue(metrics.every(metric => indexed.has(`metric:${metric}`)), 'ต้องมีแถว metric ทั้ง 5 รายการ');
+      const max = cleaned.find(([type,label]) => type === 'metric' && label === 'vehicles')[2];
+      requireValue(['product','sales'].every(kind => cleaned.filter(([type]) => type === kind).reduce((sum,row) => sum + row[2],0) <= max), 'ยอดรถที่แจกแจงตามสินค้าและฝ่ายขายต้องไม่เกินยอดรวม');
+    }
+    if (key === 'criteria') requireValue(cleaned.length === defaultCriteria.length, 'ตารางเกณฑ์ต้องมี 3 มิติ');
+    return cleaned;
+  }
+
+  function validateArchive(value) {
+    requireValue(isObject(value) && value.format === format && value.version === version && isObject(value.periods), 'ไฟล์สำรองนี้ไม่ตรงกับรูปแบบ Dashboard DEMO');
+    const periods = Object.entries(value.periods);
+    requireValue(periods.length > 0 && periods.length <= 120 && validPeriod(value.activePeriod) && own(value.periods,value.activePeriod), 'เดือนในไฟล์สำรองไม่ถูกต้อง');
+    const verified = periods.map(([period,datasets]) => {
+      requireValue(validPeriod(period) && isObject(datasets), 'ข้อมูลเดือนในไฟล์สำรองไม่ถูกต้อง');
+      const verifiedDatasets = Object.entries(datasets).map(([key,rows]) => [key,normalizeDataset(key,rows)]);
+      return [period,Object.fromEntries(verifiedDatasets)];
+    });
+    return {format,version,activePeriod:value.activePeriod,periods:Object.fromEntries(verified)};
+  }
+
+  function seedArchive(seed) {
+    const metricValues = [142,86,105,19,25];
+    const baseline = {
+      annual: [...metrics.map((key,i) => ['metric',key,metricValues[i]]), ...seed.products.map(row => ['product',...row]), ...seed.annualSales.map(row => ['sales',...row])],
+      timing: [...seed.timing.map(row => ['month',`2026-${String(row.month).padStart(2,'0')}`,row.early,row.middle,row.late,'']), ['note','','','','','รายการ 117 เปิดงานวันที่ 31 ส.ค. จึงนับในเดือนสิงหาคม ส่วนรายการเดือนกันยายน 1 รายการที่ไม่ระบุวันเปิดงานอยู่นอกฐาน 61 รายการ']],
+      november: seed.november,
+      overdue: [['snapshot','','','','','2026-12-01','',''], ...seed.overdue.map(row => ['case',...row])],
+      removal: seed.removal.map(row => [row.customer,row.sales,row.group,row.model,row.status,row.qty]),
+      closed: [['scope','annual','','','',''],['revenue_current','','','','',2253820],['revenue_previous','','','','',4727879],...seed.closed.map(row => ['sales',...row,''])],
+      criteria: defaultCriteria,
+    };
+    return validateArchive({format,version,activePeriod:basePeriod,periods:{[basePeriod]:baseline}});
+  }
+
+  function renderData(datasets) {
+    const annual = datasets.annual ?? [];
+    const timing = datasets.timing ?? [];
+    const overdue = datasets.overdue ?? [];
+    const sales = datasets.closed ?? [];
+    const criteria = datasets.criteria ?? defaultCriteria;
+    const metricMap = new Map(annual.filter(([kind]) => kind === 'metric').map(([,label,value]) => [label,value]));
+    return {
+      annual:Object.fromEntries(metrics.map(key => [key,metricMap.get(key) ?? 0])),
+      products:annual.filter(([kind]) => kind === 'product').map(row => row.slice(1)),
+      annualSales:annual.filter(([kind]) => kind === 'sales').map(row => row.slice(1)),
+      timing:timing.filter(([kind]) => kind === 'month').map(([,period,early,middle,late]) => ({period,early,middle,late})).sort((a,b) => a.period.localeCompare(b.period)),
+      timingNote:timing.find(([kind]) => kind === 'note')?.[5] ?? '',
+      november:datasets.november ?? [],
+      overdue:overdue.filter(([kind]) => kind === 'case').map(row => row.slice(1)).sort((a,b) => a[6]-b[6] || (/^\d{4}-\d{2}-\d{2}$/.test(a[4]) && /^\d{4}-\d{2}-\d{2}$/.test(b[4]) ? a[4].localeCompare(b[4]) : 0)),
+      overdueAsOf:overdue.find(([kind]) => kind === 'snapshot')?.[5] ?? '',
+      removal:(datasets.removal ?? []).map(([customer,sales,group,model,status,qty],index) => ({id:index+1,customer,sales,group,model,status,qty})),
+      closed:sales.filter(([kind]) => kind === 'sales').map(row => row.slice(1,5)),
+      salesScope:sales.find(([kind]) => kind === 'scope')?.[1] ?? 'monthly',
+      revenue:{current:sales.find(([kind]) => kind === 'revenue_current')?.[5] ?? 0,previous:sales.find(([kind]) => kind === 'revenue_previous')?.[5] ?? 0},
+      criteria:defaultCriteria.map(([key]) => criteria.find(row => row[0] === key).slice(1)),
+    };
+  }
+
+  function templateRows(key, period) {
+    if (key === 'annual') return metrics.map(metric => ['metric',metric,0]);
+    if (key === 'timing') return [['month',period,0,0,0,'']];
+    if (key === 'overdue') return [['snapshot','','','','',`${period}-01`,'','']];
+    if (key === 'closed') return [['scope','monthly','','','',''],['revenue_current','','','','',0],['revenue_previous','','','','',0]];
+    if (key === 'criteria') return defaultCriteria;
+    return [];
+  }
+
+  return {format,version,limit,basePeriod,specs,validPeriod,normalizeDataset,validateArchive,seedArchive,renderData,templateRows};
+})();
+
+if (typeof module === 'object') module.exports = reportModel;
+
+'use strict';
+
 const byId = id => document.getElementById(id);
-const data = JSON.parse(byId('source-data').textContent);
+const seedData = JSON.parse(byId('source-data').textContent);
 const format = new Intl.NumberFormat('en-US');
 const n = value => format.format(value);
 const percent = (value, base) => `${(base ? 100 * value / base : 0).toFixed(2)}%`;
@@ -252,7 +443,11 @@ function downloadCsv(name, headers, rows) {
     return '"' + safe.replace(/"/g, '""') + '"';
   };
   const csv = '\ufeff' + [headers, ...rows].map(row => row.map(quote).join(',')).join('\r\n');
-  const url = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'}));
+  downloadFile(name, csv, 'text/csv;charset=utf-8');
+}
+
+function downloadFile(name, contents, type) {
+  const url = URL.createObjectURL(new Blob([contents], {type}));
   const link = document.createElement('a');
   link.href = url;
   link.download = name;
@@ -265,6 +460,7 @@ function downloadCsv(name, headers, rows) {
 function detail(id, config) {
   const target = byId(id);
   const controls = config.controlsId ? byId(config.controlsId) : target;
+  if (controls !== target) controls.replaceChildren();
   const {items, filters = [], headers, fields, toRow, name, settings, result, placeholder} = config;
   const selectors = filters.map(([label, getValue]) => {
     const choices = [...new Set(items.map(getValue))];
@@ -298,16 +494,32 @@ function detail(id, config) {
   update();
 }
 
-const annualVehicles = 142;
+const monthLong = new Intl.DateTimeFormat('th-TH', {month: 'long', timeZone: 'UTC'});
+const monthYear = new Intl.DateTimeFormat('th-TH', {month: 'long', year: 'numeric', timeZone: 'UTC'});
+const shortDate = new Intl.DateTimeFormat('th-TH', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'});
+const reportDate = month => new Date(`${month}-01T00:00:00Z`);
+
+function renderReport(data, period) {
+const year = reportDate(period).getUTCFullYear() + 543;
+const periodLabel = monthYear.format(reportDate(period));
+const annualVehicles = data.annual.vehicles;
+const {customers, jobs, models: productCount, salespeople} = data.annual;
+const annualProducts = data.products.slice().sort((a,b) => b[1]-a[1]).slice(0,10);
+const annualSales = data.annualSales.slice().sort((a,b) => b[1]-a[1]).slice(0,5);
+document.querySelector('#annual .period').textContent = `ประจำปี ${year}`;
+document.querySelector('.mast h1').textContent = `ภาพรวมและติดตามงาน DEMO ปี ${year}`;
 metrics('annual-metrics', [
   ['รถติดตั้งทดลอง', n(annualVehicles), 'คัน', 'รวมทุกสินค้าและระบบ', 'primary'],
-  ['ลูกค้า DEMO', '86', 'ราย', 'บริษัท หน่วยงาน และบุคคลธรรมดา'],
-  ['งานติดตั้งทดลอง', '105', 'รายการ', 'ไม่รวมงานยกเลิก'],
-  ['สินค้าและระบบ', '19', 'ประเภท', 'ตามการจัดกลุ่มในรายงานต้นทาง'],
+  ['ลูกค้า DEMO', n(customers), 'ราย', 'บริษัท หน่วยงาน และบุคคลธรรมดา'],
+  ['งานติดตั้งทดลอง', n(jobs), 'รายการ', 'ไม่รวมงานยกเลิก'],
+  ['สินค้าและระบบ', n(productCount), 'ประเภท', 'ตามการจัดกลุ่มในรายงานต้นทาง'],
 ]);
-barList('annual-products', data.products);
-barList('annual-sales', data.annualSales);
-const leadingSalesVehicles = sum(data.annualSales, ([, count]) => count);
+byId('annual-rollup').textContent = `ฝ่ายขายที่เกี่ยวข้อง ${n(salespeople)} คน · รถเฉลี่ย ${customers ? (annualVehicles / customers).toFixed(2) : '0.00'} คันต่อลูกค้า`;
+const leadingProductVehicles = sum(annualProducts, ([, count]) => count);
+byId('annual-products-note').textContent = `รายการที่แสดงรวม ${n(leadingProductVehicles)} คัน จากทั้งหมด ${n(annualVehicles)} คัน (${percent(leadingProductVehicles, annualVehicles)})`;
+barList('annual-products', annualProducts);
+barList('annual-sales', annualSales);
+const leadingSalesVehicles = sum(annualSales, ([, count]) => count);
 ringChart('annual-sales-share', [
   ['ฝ่ายขาย 5 อันดับแรก', leadingSalesVehicles, blue],
   ['ฝ่ายขายรายอื่น', annualVehicles - leadingSalesVehicles, teal],
@@ -316,6 +528,8 @@ ringChart('annual-sales-share', [
 const novemberRows = data.november.map(([customer, status, group, product, vehicles], index) => ({
   id: index + 1, customer, status, group, product, vehicles,
 }));
+byId('november-title').textContent = `งานติดตั้งทดลองเดือน${monthLong.format(reportDate(period))}`;
+document.querySelector('#november .period').textContent = periodLabel;
 
 function renderNovember(rows) {
   const total = sum(rows, row => row.vehicles);
@@ -344,25 +558,28 @@ detail('november-detail', {
   fields: row => [row.customer, row.product, row.group, row.status],
   toRow: row => [row.id, row.customer, row.status, row.group, row.product, row.vehicles],
   headers: ['ลำดับ', 'ลูกค้า', 'สถานะงาน', 'กลุ่มสินค้า', 'รุ่นสินค้า', 'รถ (คัน)'],
-  name: 'DEMO_November_2026.csv',
+  name: `DEMO_Installation_Detail_${period}.csv`,
   settings: {numeric:[0,5], render:{2:value => `<span class="state${value === 'ดำเนินการอยู่' ? ' done' : ''}">${escapeHtml(value)}</span>`}},
   result: rows => `แสดง ${n(rows.length)} จาก ${n(novemberRows.length)} รายการ · รถ ${n(sum(rows, row => row.vehicles))} คัน`,
-  placeholder: 'ชื่อลูกค้า หรือรุ่นสินค้า', tableLabel: 'ตารางรายละเอียดงานติดตั้งทดลองเดือนพฤศจิกายน',
+  placeholder: 'ชื่อลูกค้า หรือรุ่นสินค้า', tableLabel: 'ตารางรายละเอียดงานติดตั้งทดลอง',
 });
 
-const timing = data.timing.map(({name, early, middle, late}) => [name, early, middle, late, early + middle + late]);
+const timing = data.timing.map(({period: month, early, middle, late}) => [monthYear.format(reportDate(month)), early, middle, late, early + middle + late]);
 const timingTotals = [1, 2, 3, 4].map(index => sum(timing, row => row[index]));
-const timingMax = Math.max(...timing.map(row => row[4]));
+const timingMax = Math.max(0, ...timing.map(row => row[4]));
 const [early, middle, late, openings] = timingTotals;
+document.querySelector('#timing .period').textContent = timing.length > 1 ? `${timing[0][0]} – ${timing.at(-1)[0]}` : timing[0]?.[0] ?? periodLabel;
+byId('timing-note').textContent = data.timingNote;
+byId('timing-note').hidden = !data.timingNote;
 const timingPeriods = [['ต้นเดือน', '1–10', blue], ['กลางเดือน', '11–20', teal], ['ปลายเดือน', '21–สิ้นเดือน', '#7949ac']];
 const timingGroups = timingPeriods.map(([label, dates, color], i) => [`${label} (${dates})`, timingTotals[i], color]);
 ringChart('timing-share', timingGroups, 'รายการ');
 metrics('timing-metrics', [
-  ['คำขอที่มีวันเปิดงาน', n(openings), 'รายการ', 'รวม 5 เดือนตามตาราง', 'primary'],
+  ['คำขอที่มีวันเปิดงาน', n(openings), 'รายการ', `รวม ${n(timing.length)} เดือนตามตาราง`, 'primary'],
   ['ช่วงกลางเดือน', n(middle), 'รายการ', `${percent(middle, openings)} ของรายการที่ระบุวัน`],
-  ['เดือนที่มีคำขอสูงสุด', n(timingMax), 'รายการ', timing.find(row => row[4] === timingMax)[0] + ' 2569'],
+  ['เดือนที่มีคำขอสูงสุด', n(timingMax), 'รายการ', timing.find(row => row[4] === timingMax)?.[0] ?? ''],
 ]);
-const timingPeak = Math.max(...timing.flatMap(row => row.slice(1, 4)));
+const timingPeak = Math.max(0, ...timing.flatMap(row => row.slice(1, 4)));
 const timingScale = Math.max(10, Math.ceil(timingPeak / 10) * 10);
 byId('timing-legend').innerHTML = legend(timingGroups.map(([label, , color]) => [label, color]));
 byId('timing-bars').innerHTML = timing.map(([month, first, mid, last, total]) => {
@@ -377,34 +594,45 @@ byId('timing-table').innerHTML = table(['เดือน', '1–10', '11–20', 
 const overdueVehicles = sum(data.overdue, row => row[2]);
 const overdueCompanies = unique(data.overdue, row => row[0]);
 const overdueSales = grouped(data.overdue, row => row[1], row => row[2]);
-const agingLabels = ['ตั้งแต่ 6 เดือน', '3 เดือน ถึงน้อยกว่า 6 เดือน', '2 เดือน ถึงน้อยกว่า 3 เดือน', '1 เดือน ถึงน้อยกว่า 2 เดือน'];
+const agingLabels = ['ตั้งแต่ 6 เดือน', '3 เดือน ถึงน้อยกว่า 6 เดือน', '2 เดือน ถึงน้อยกว่า 3 เดือน', '1 เดือน ถึงน้อยกว่า 2 เดือน', 'น้อยกว่า 1 เดือน'];
 const ageRows = agingLabels.map((label, index) => {
   const rows = data.overdue.filter(row => row[6] === index);
   const vehicles = sum(rows, row => row[2]);
   return [label, unique(rows, row => row[0]), vehicles, percent(vehicles, overdueVehicles)];
 });
+const overdueLabel = data.overdueAsOf ? `ณ ${shortDate.format(new Date(`${data.overdueAsOf}T00:00:00Z`))}` : periodLabel;
+document.querySelector('#overdue .period').textContent = overdueLabel;
+const overduePriority = byId('overdue-priority');
+const agedCases = data.overdue.filter(row => row[6] === 0);
+overduePriority.hidden = !agedCases.length;
+overduePriority.querySelector('strong').textContent = `กลุ่มที่ติดตั้งตั้งแต่ 6 เดือนขึ้นไป ${n(ageRows[0][2])} คัน ใน ${n(ageRows[0][1])} บริษัท`;
+overduePriority.querySelector('p').textContent = agedCases.map(([name, sales, amount]) => `${name} ${n(amount)} คัน (${sales})`).join(' · ');
+byId('overdue-sales-note').textContent = `${n(overdueSales.length)} ผู้รับผิดชอบ · หน่วย คัน`;
 metrics('overdue-metrics', [
-  ['รถในรายการเกินกำหนด', n(overdueVehicles), 'คัน', 'สถานะ ณ 1 ธ.ค. 2569', 'warn'],
+  ['รถในรายการเกินกำหนด', n(overdueVehicles), 'คัน', overdueLabel, 'warn'],
   ['บริษัทที่มีงานเกินกำหนด', n(overdueCompanies), 'บริษัท', 'ตามรายชื่อในรายงาน'],
   ['ฝ่ายขายที่รับผิดชอบ', n(overdueSales.length), 'คน', ''],
-  ['ติดตั้งนานที่สุด', data.overdue[0][5], '', 'บริษัท ทีพีไอ โพลีน จำกัด', 'compact-value'],
+  ['ติดตั้งนานที่สุด', escapeHtml(data.overdue[0]?.[5] ?? '–'), '', escapeHtml(data.overdue[0]?.[0] ?? ''), 'compact-value'],
 ]);
-const ageColors = [red, amber, blue, teal];
-ringChart('overdue-age-share', ageRows.map(([label, , vehicles], i) => [label, vehicles, ageColors[i]]), 'คัน');
-byId('overdue-aging').innerHTML = table(['อายุติดตั้ง', 'บริษัท', 'คัน', '% ของรถ'], ageRows, {numeric:[1,2,3], footer:['รวม',overdueCompanies,overdueVehicles,'100.00%']});
+const ageColors = [red, amber, blue, teal, '#7949ac'];
+ringChart('overdue-age-share', ageRows.map(([label, , vehicles], i) => [label, vehicles, ageColors[i]]).filter(([, vehicles]) => vehicles), 'คัน');
+byId('overdue-aging').innerHTML = table(['อายุติดตั้ง', 'บริษัท', 'คัน', '% ของรถ'], ageRows.filter(([, , vehicles], i) => i < 4 || vehicles), {numeric:[1,2,3], footer:['รวม',overdueCompanies,overdueVehicles,percent(overdueVehicles,overdueVehicles)]});
 barList('overdue-sales', overdueSales.map(([label, count]) => [label, count, red]));
 detail('overdue-detail', {
   items: data.overdue.map((row, index) => [index + 1, ...row]),
   filters: [['อายุติดตั้ง', row => agingLabels[row[7]]], ['ฝ่ายขาย', row => row[2]]],
   fields: row => row.slice(1, 7), toRow: row => row.slice(0, 7),
   headers: ['ลำดับ', 'บริษัท / หน่วยงาน', 'ฝ่ายขาย', 'รถ (คัน)', 'สินค้า', 'วันที่ติดตั้ง', 'อายุติดตั้งโดยประมาณ'],
-  name: 'DEMO_Overdue_2569.csv', settings: {numeric:[0,3],classes:{2:'nowrap',5:'nowrap',6:'nowrap'}},
+  name: `DEMO_Overdue_Detail_${period}.csv`, settings: {numeric:[0,3],classes:{2:'nowrap',5:'nowrap',6:'nowrap'}},
   result: rows => `แสดง ${n(rows.length)} จาก ${n(data.overdue.length)} บริษัท · รถ ${n(sum(rows, row => row[3]))} คัน`,
   placeholder: 'บริษัท ฝ่ายขาย หรือสินค้า', tableLabel: 'ตารางรายละเอียดงานเกินกำหนด',
 });
 
 const removalVehicles = sum(data.removal, row => row.qty);
 const removalCustomers = unique(data.removal, row => row.customer);
+document.querySelector('#removal .period').textContent = periodLabel;
+const removalGroups = grouped(data.removal, row => row.group, row => row.qty);
+byId('removal-models-note').textContent = removalGroups.length ? `${removalGroups.map(([label, count]) => `${label} ${n(count)} คัน`).join(' · ')} · รวม ${n(unique(data.removal, row => row.model))} รุ่นสินค้า` : '';
 const removalStates = ['ถอดแล้ว', 'รอถอด', 'รอ PC นัดถอด'];
 const removed = sum(data.removal.filter(row => row.status === removalStates[0]), row => row.qty);
 const pending = removalVehicles - removed;
@@ -421,7 +649,7 @@ metrics('removal-metrics', [
 ]);
 const removalColors = [green, amber, blue];
 ringChart('removal-status-share', removalStatusRows.map(([label, , vehicles], i) => [label, vehicles, removalColors[i]]), 'คัน');
-byId('removal-status').innerHTML = table(['สถานะ', 'รายการ', 'คัน', '% ของรถ'], removalStatusRows, {numeric:[1,2,3], footer:['รวม',data.removal.length,removalVehicles,'100.00%']});
+byId('removal-status').innerHTML = table(['สถานะ', 'รายการ', 'คัน', '% ของรถ'], removalStatusRows, {numeric:[1,2,3], footer:['รวม',data.removal.length,removalVehicles,percent(removalVehicles,removalVehicles)]});
 barList('removal-models', grouped(data.removal, row => `${row.model} (${row.group})`, row => row.qty).map(([label, count]) => [label, count, label.endsWith('(GPS)') ? teal : blue]));
 const removalSalesRows = grouped(data.removal, row => row.sales, row => row.qty).map(([sales, total]) => {
   const completed = sum(data.removal.filter(row => row.sales === sales && row.status === removalStates[0]), row => row.qty);
@@ -433,7 +661,7 @@ detail('removal-detail', {
   fields: row => [row.customer, row.group, row.model, row.sales, row.status],
   toRow: row => [row.id, row.customer, row.group, row.model, row.sales, row.status, row.qty],
   headers: ['ลำดับ', 'บริษัท / หน่วยงาน', 'กลุ่มสินค้า', 'รุ่นสินค้า', 'ฝ่ายขาย', 'สถานะงาน', 'รถ (คัน)'],
-  name: 'DEMO_Removal_November_2569.csv', settings: {numeric:[0,6],classes:{4:'nowrap'}, render:{5:value => `<span class="state${value === removalStates[0] ? ' done' : ''}">${escapeHtml(value)}</span>`}},
+  name: `DEMO_Removal_Detail_${period}.csv`, settings: {numeric:[0,6],classes:{4:'nowrap'}, render:{5:value => `<span class="state${value === removalStates[0] ? ' done' : ''}">${escapeHtml(value)}</span>`}},
   result: rows => `แสดง ${n(rows.length)} จาก ${n(data.removal.length)} รายการ · ลูกค้า ${n(unique(rows, row => row.customer))} ราย · รถ ${n(sum(rows, row => row.qty))} คัน`,
   placeholder: 'บริษัท รุ่นสินค้า หรือฝ่ายขาย', tableLabel: 'ตารางรายละเอียดงานถอดอุปกรณ์',
 });
@@ -441,9 +669,12 @@ detail('removal-detail', {
 const [won, lost, followup] = [1, 2, 3].map(index => sum(data.closed, row => row[index]));
 const decided = won + lost;
 const closedTotal = decided + followup;
-const currentRevenue = 2253820;
-const pastRevenue = 4727879;
+const {current: currentRevenue, previous: pastRevenue} = data.revenue;
 const revenue = currentRevenue + pastRevenue;
+document.querySelector('#closed .period').textContent = data.salesScope === 'annual' ? `ประจำปี ${year}` : periodLabel;
+byId('outcome-base').textContent = `ฐานเฉพาะงานที่ทราบผลแล้ว ${n(decided)} งาน`;
+byId('outcome-note').textContent = `อยู่ระหว่างติดตาม ${n(followup)} งาน จากทั้งหมด ${n(closedTotal)} งาน`;
+byId('revenue-title').textContent = data.salesScope === 'annual' ? `ยอดขายที่เกิดขึ้นในปี ${year}` : 'ยอดขายที่เกิดขึ้นในเดือนรายงาน';
 metrics('closed-metrics', [
   ['งานในรายงานผลขาย', n(closedTotal), 'งาน', `${n(decided)} งานที่ทราบผล และ ${n(followup)} งานติดตาม`, 'primary'],
   ['ทราบผลการขายแล้ว', n(decided), 'งาน', `${n(won)} ขายได้ + ${n(lost)} ขายไม่ได้`],
@@ -451,7 +682,7 @@ metrics('closed-metrics', [
   ['อยู่ระหว่างติดตามผล', n(followup), 'งาน', 'อยู่นอกฐานอัตราปิดการขาย'],
 ]);
 ringChart('outcome-graph', [['ขายได้', won, green], ['ขายไม่ได้', lost, red]], 'งาน');
-byId('revenue-graph').innerHTML = `<div class="amount">${n(revenue)} <small>บาท</small></div>${stack([[currentRevenue, blue], [pastRevenue, teal]], revenue, `สัดส่วนยอดขายจากงานทดลองปี 2569 ${percent(currentRevenue, revenue)} และปี 2568 ${percent(pastRevenue, revenue)}`)}<div class="amount-rows"><div><span>จากงานทดลองปี 2569</span><strong>${n(currentRevenue)} บาท · ${percent(currentRevenue, revenue)}</strong></div><div><span>จากงานทดลองปี 2568 ที่ขายได้ปี 2569</span><strong>${n(pastRevenue)} บาท · ${percent(pastRevenue, revenue)}</strong></div></div>`;
+byId('revenue-graph').innerHTML = `<div class="amount">${n(revenue)} <small>บาท</small></div>${stack([[currentRevenue, blue], [pastRevenue, teal]], revenue, `สัดส่วนยอดขายจากงานทดลองปี ${year} ${percent(currentRevenue, revenue)} และปีก่อน ${percent(pastRevenue, revenue)}`)}<div class="amount-rows"><div><span>จากงานทดลองปี ${year}</span><strong>${n(currentRevenue)} บาท · ${percent(currentRevenue, revenue)}</strong></div><div><span>จากงานทดลองปีก่อน</span><strong>${n(pastRevenue)} บาท · ${percent(pastRevenue, revenue)}</strong></div></div>`;
 const salesRows = data.closed.map(([name, sold, unsold, waiting]) => [name, sold, unsold, waiting, sold + unsold + waiting]);
 const salesScale = Math.max(1, ...salesRows.map(row => row[4]));
 const salesStatuses = [['ขายได้', green], ['ขายไม่ได้', red], ['ติดตามผลการขาย', '#7949ac']];
@@ -472,10 +703,13 @@ const closedRows = salesRows.slice().sort((a, b) => b[3] - a[3] || b[4] - a[4]);
 detail('closed-detail', {
   items: closedRows, fields: row => [row[0]], toRow: row => row,
   headers: ['ฝ่ายขาย', 'ขายได้ (งาน)', 'ขายไม่ได้ (งาน)', 'ติดตามผล (งาน)', 'รวม (งาน)'],
-  name: 'DEMO_Closed_Sales_2569.csv', settings: {numeric:[1,2,3,4]},
+  name: `DEMO_Sales_Detail_${period}.csv`, settings: {numeric:[1,2,3,4]},
   result: rows => `แสดง ${n(rows.length)} จาก ${n(closedRows.length)} ชื่อฝ่ายขาย · ขายได้ ${n(sum(rows, row => row[1]))} · ขายไม่ได้ ${n(sum(rows, row => row[2]))} · ติดตาม ${n(sum(rows, row => row[3]))} · รวม ${n(sum(rows, row => row[4]))} งาน`,
   placeholder: 'ชื่อฝ่ายขาย', tableLabel: 'ตารางผลการขายตามฝ่ายขาย',
 });
+
+document.querySelector('#criteria tbody').innerHTML = data.criteria.map(([label, pass, fail]) => `<tr role="row"><th scope="row">${escapeHtml(label)}</th><td><span class="purchase-cell-caption" aria-hidden="true">มีโอกาสซื้อ</span>${escapeHtml(pass)}</td><td><span class="purchase-cell-caption" aria-hidden="true">ไม่ซื้อ</span>${escapeHtml(fail)}</td></tr>`).join('');
+}
 
 const purchaseCenter = [180, 110];
 const purchaseAxes = [[180, 30], [249.28, 150], [110.72, 150]];
@@ -505,6 +739,7 @@ function showTab(id, focus = false) {
     tab.tabIndex = selected ? 0 : -1;
     byId(tab.getAttribute('aria-controls')).hidden = !selected;
   }
+  document.dispatchEvent(new Event('report-tab-change'));
   if (focus) byId(`tab-${id}`).focus();
 }
 for (const tab of tabs) {
@@ -518,6 +753,226 @@ for (const tab of tabs) {
   });
 }
 showTab('annual');
+
+'use strict';
+
+(() => {
+  const key = 'dtc-demo-monthly-v1';
+  const baseline = reportModel.seedArchive(seedData);
+  const {database, databaseUrl} = document.documentElement.dataset;
+  const sharedMode = database === 'vercel' || database === 'vercel-pages';
+  const endpoint = database === 'vercel-pages' ? databaseUrl : '/api/reports';
+  const periodSelect = byId('report-period');
+  const status = byId('report-status');
+  const csvPicker = byId('period-csv-file');
+  const backupPicker = byId('period-json-file');
+  const sections = Array.from(document.querySelectorAll('main > [role="tabpanel"]'));
+  let activeTab = 'annual';
+  let pendingCsv;
+  let session;
+  let busy = false;
+  let localArchive = baseline;
+
+  try {
+    const saved = localStorage.getItem(key);
+    if (saved) localArchive = reportModel.validateArchive(JSON.parse(saved));
+  } catch { showStatus('อ่านข้อมูลที่บันทึกในเครื่องไม่ได้ กู้คืนเดือนอื่นได้ด้วยไฟล์สำรอง JSON', true); }
+  let archive = localArchive;
+
+  for (const section of sections) {
+    const empty = document.createElement('p');
+    empty.className = 'empty-period panel';
+    empty.textContent = 'ยังไม่มีข้อมูลในเดือนนี้ ส่งออก CSV เพื่อดาวน์โหลดแบบกรอก แล้วนำเข้าจากแท็บนี้';
+    empty.hidden = true;
+    section.append(empty);
+  }
+
+  function showStatus(message, error = false) {
+    status.textContent = message;
+    status.hidden = !message;
+    status.classList.toggle('error', error);
+  }
+
+  function draw() {
+    const period = archive.activePeriod;
+    const datasets = archive.periods[period];
+    periodSelect.replaceChildren(...Object.keys(archive.periods).sort().reverse().map(value => {
+      const option = document.createElement('option');
+      option.value = value;
+      option.textContent = monthYear.format(reportDate(value));
+      return option;
+    }));
+    periodSelect.value = period;
+    renderReport(reportModel.renderData(datasets), period);
+    for (const section of sections) {
+      const empty = !Object.hasOwn(datasets, section.id);
+      section.classList.toggle('period-empty', empty);
+      section.querySelector('.empty-period').hidden = !empty;
+    }
+    updateControls();
+  }
+
+  function updateControls() {
+    const locked = busy || (sharedMode && !session);
+    for (const id of ['import-period-csv','create-report-period','restore-report-backup']) byId(id).disabled = locked;
+    for (const id of ['export-period-csv','download-report-backup','report-period']) byId(id).disabled = busy;
+    byId('database-tools').hidden = !sharedMode;
+    byId('disconnect-database').hidden = !session;
+    byId('disconnect-database').disabled = busy;
+    byId('connect-database').querySelector('button[type="submit"]').disabled = busy || Boolean(session) || !endpoint;
+    byId('database-key').disabled = busy || Boolean(session) || !endpoint;
+    byId('period-csv-guide').textContent = reportModel.specs[activeTab].guide;
+  }
+
+  function persistLocal(next) {
+    try { localStorage.setItem(key, JSON.stringify(next)); return true; }
+    catch { return false; }
+  }
+
+  async function requestDatabase(token, payload) {
+    const response = await fetch(endpoint, {
+      method: payload ? 'PUT' : 'GET',
+      headers: {Authorization:`Bearer ${token}`, ...(payload ? {'Content-Type':'application/json'} : {})},
+      body: payload ? JSON.stringify(payload) : undefined,
+      cache: 'no-store',
+      redirect: 'error',
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error ?? 'ติดต่อฐานข้อมูลไม่ได้');
+    return result;
+  }
+
+  async function saveCandidate(next, done) {
+    const verified = reportModel.validateArchive(next);
+    if (new Blob([JSON.stringify(verified)]).size > reportModel.limit) throw new Error('ข้อมูลรวมเกิน 2 MB กรุณาเก็บไฟล์สำรองและลดจำนวนรายการ');
+    if (sharedMode) {
+      if (!session) throw new Error('กรุณาเชื่อมต่อฐานข้อมูลก่อน');
+      const saved = await requestDatabase(session.token,{revision:session.revision,archive:verified});
+      session.revision = saved.revision;
+      archive = verified;
+      showStatus(`${done} · บันทึกลงฐานข้อมูลแล้ว`);
+    } else {
+      const persisted = persistLocal(verified);
+      localArchive = archive = verified;
+      showStatus(persisted ? `${done} · บันทึกในเบราว์เซอร์นี้แล้ว` : `${done} · เบราว์เซอร์บันทึกไม่ได้ กรุณาส่งออกไฟล์สำรองก่อนปิดหน้า`, !persisted);
+    }
+    draw();
+  }
+
+  async function run(action) {
+    if (busy) return;
+    busy = true;
+    updateControls();
+    try { await action(); }
+    catch (error) { showStatus(error.message, true); }
+    finally { busy = false; updateControls(); }
+  }
+
+  function parseCsv(input) {
+    const rows = [];
+    let row = [], field = '', quoted = false, closed = false;
+    const pushField = () => { row.push(field.replace(/^'(?=\s*[=+@-])/, '')); field = ''; closed = false; };
+    const pushRow = () => { pushField(); if (row.some(cell => cell.trim())) rows.push(row); row = []; };
+    const source = input.replace(/^\uFEFF/, '');
+    for (let i=0; i<source.length; i++) {
+      const char = source[i];
+      if (quoted) {
+        if (char === '"' && source[i+1] === '"') { field += '"'; i++; }
+        else if (char === '"') { quoted = false; closed = true; }
+        else field += char;
+      } else if (char === ',') pushField();
+      else if (char === '\n' || char === '\r') { pushRow(); if (char === '\r' && source[i+1] === '\n') i++; }
+      else if (char === '"' && !field && !closed) quoted = true;
+      else if (closed || char === '"') throw new Error('รูปแบบเครื่องหมายคำพูดใน CSV ไม่ถูกต้อง');
+      else field += char;
+    }
+    if (quoted) throw new Error('CSV มีช่องข้อความที่ปิดเครื่องหมายคำพูดไม่ครบ');
+    pushRow();
+    return rows;
+  }
+
+  async function readFile(file) {
+    if (!file || file.size > reportModel.limit) throw new Error('ไฟล์ต้องมีขนาดไม่เกิน 2 MB');
+    return file.text();
+  }
+
+  document.addEventListener('report-tab-change', () => {
+    activeTab = document.querySelector('[role="tab"][aria-selected="true"]').getAttribute('aria-controls');
+    updateControls();
+  });
+  periodSelect.addEventListener('change', () => {
+    archive = {...archive,activePeriod:periodSelect.value};
+    if (!sharedMode) { localArchive = archive; persistLocal(archive); }
+    showStatus('');
+    draw();
+  });
+  byId('create-report-period').addEventListener('click', () => run(async () => {
+    const period = byId('new-report-period').value;
+    if (!reportModel.validPeriod(period)) throw new Error('กรุณาเลือกเดือนที่ต้องการเพิ่ม');
+    if (Object.hasOwn(archive.periods,period)) throw new Error('เดือนนี้มีอยู่แล้ว เลือกเปิดจากรายการเดือนของรายงาน');
+    const criteria = archive.periods[archive.activePeriod].criteria ?? reportModel.templateRows('criteria',period);
+    await saveCandidate({...archive,activePeriod:period,periods:{...archive.periods,[period]:{criteria}}},`เพิ่มรายงานเดือน${monthYear.format(reportDate(period))}`);
+  }));
+  byId('export-period-csv').addEventListener('click', () => {
+    const period = archive.activePeriod;
+    const rows = archive.periods[period][activeTab] ?? reportModel.templateRows(activeTab,period);
+    downloadCsv(`DEMO_${activeTab === 'november' ? 'installation' : activeTab}_${period}.csv`, reportModel.specs[activeTab].headers, rows);
+  });
+  byId('import-period-csv').addEventListener('click', () => {
+    pendingCsv = {tab:activeTab,period:archive.activePeriod};
+    csvPicker.value = '';
+    csvPicker.click();
+  });
+  csvPicker.addEventListener('change', () => run(async () => {
+    const file = csvPicker.files[0];
+    if (!file || !pendingCsv) return;
+    const {tab,period} = pendingCsv;
+    const [headers,...rows] = parseCsv(await readFile(file));
+    const expected = reportModel.specs[tab].headers;
+    if (!headers || headers.length !== expected.length || !expected.every((column,i) => headers[i].trim() === column)) throw new Error('หัวคอลัมน์ไม่ตรงกับแท็บนี้ กรุณาใช้แบบ CSV ที่ส่งออกจากแท็บเดียวกัน');
+    const clean = reportModel.normalizeDataset(tab,rows);
+    const datasets = archive.periods[period];
+    if (Object.hasOwn(datasets,tab) && !window.confirm(`แทนที่ข้อมูลในแท็บ “${byId(`tab-${tab}`).textContent.trim()}” ของเดือน${monthYear.format(reportDate(period))}?`)) return;
+    await saveCandidate({...archive,activePeriod:period,periods:{...archive.periods,[period]:{...datasets,[tab]:clean}}},`นำเข้า ${n(clean.length)} แถวสำเร็จ`);
+  }));
+  byId('download-report-backup').addEventListener('click', () => downloadFile(`DEMO_Backup_${archive.activePeriod}.json`,JSON.stringify(archive,null,2),'application/json;charset=utf-8'));
+  byId('restore-report-backup').addEventListener('click', () => { backupPicker.value = ''; backupPicker.click(); });
+  backupPicker.addEventListener('change', () => run(async () => {
+    const file = backupPicker.files[0];
+    if (!file) return;
+    const imported = reportModel.validateArchive(JSON.parse(await readFile(file)));
+    const periods = {...archive.periods};
+    const overlaps = Object.entries(imported.periods).some(([period,datasets]) => Object.keys(datasets).some(tab => Object.hasOwn(periods[period] ?? {},tab)));
+    if (overlaps && !window.confirm('ไฟล์สำรองมีข้อมูลเดือนและแท็บที่มีอยู่แล้ว ต้องการแทนที่เฉพาะส่วนที่ตรงกันหรือไม่?')) return;
+    for (const [period,datasets] of Object.entries(imported.periods)) periods[period] = {...periods[period],...datasets};
+    await saveCandidate({...archive,activePeriod:imported.activePeriod,periods},'นำเข้าข้อมูลสำรองสำเร็จ');
+  }));
+
+  byId('connect-database').addEventListener('submit', event => {
+    event.preventDefault();
+    const input = byId('database-key');
+    const token = input.value;
+    input.value = '';
+    if (!sharedMode || session || !endpoint) return;
+    run(async () => {
+      const result = await requestDatabase(token);
+      const loaded = result.archive ? reportModel.validateArchive(result.archive) : baseline;
+      session = {token,revision:result.revision};
+      archive = loaded;
+      byId('database-state').textContent = 'เชื่อมต่อฐานข้อมูลแล้ว การนำเข้าและเพิ่มเดือนจะบันทึกส่วนกลาง';
+      showStatus('เชื่อมต่อฐานข้อมูลสำเร็จ');
+      draw();
+    });
+  });
+  byId('disconnect-database').addEventListener('click', () => {
+    session = undefined;
+    archive = localArchive;
+    byId('database-state').textContent = 'เชื่อมต่อก่อนแก้ไข เพื่อให้ข้อมูลที่นำเข้าใช้งานร่วมกันได้';
+    showStatus('ตัดการเชื่อมต่อแล้ว');
+    draw();
+  });
+  draw();
+})();
 
 </script>
 </body>
