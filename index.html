@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>DTC | ภาพรวมและติดตามงาน DEMO ปี 2569</title>
+<style>
+:root{--navy:#17384f;--ink:#17384f;--muted:#536a7c;--line:#d9e4e8;--paper:#fff;--bg:#f3f7f8;--blue:#1590c8;--teal:#007b67;--green:#14845f;--amber:#946414;--red:#a84638;--radius:16px;--shadow:0 5px 20px #193e630d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 'Segoe UI',Tahoma,Arial,sans-serif}button,input,select{font:inherit}a{color:var(--blue)}button{cursor:pointer}a,button,input,select{outline-offset:3px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #087e80}[hidden]{display:none!important}
+.shell{width:min(100% - 64px,1440px);margin:auto}.mast{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}.mast-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;min-height:46px}.brand img{display:block;width:150px;height:63px;object-fit:contain;object-position:left center}.brand span{font-size:13px;font-weight:650;letter-spacing:.08em;color:#526b7b;border-left:1px solid #b6c7ce;padding-left:12px;margin-left:12px}.mast-content{padding:25px 0 30px}.mast h1{font-size:clamp(28px,4.1vw,44px);margin:0;line-height:1.23;letter-spacing:-.02em;color:#17384f}.mast p{margin:10px 0 0;color:#526b7b}.btn{border:1px solid #c9d7e4;border-radius:8px;background:#fff;color:var(--ink);padding:7px 12px;font-size:13px;font-weight:650;white-space:nowrap}.btn:hover{background:#e8f5f8}.mast .btn{background:#087b68;border-color:#087b68;color:white}.mast .btn:hover{background:#056653}
+.layout{display:grid;grid-template-columns:192px minmax(0,1fr);gap:28px;align-items:start;padding:26px 0 48px}.side{position:sticky;top:20px}.side nav{display:grid;gap:4px}.side button{display:block;width:100%;text-align:left;padding:9px 11px;color:var(--muted);border:0;background:transparent;border-radius:8px;font-weight:650;font-size:14px}.side button:hover{background:#e6edf5;color:var(--ink)}.side button[aria-selected=true]{background:#dceafb;color:#104f99}.side .side-note{border-top:1px solid var(--line);margin:17px 0 0;padding:13px 10px 0;color:var(--muted);font-size:12px}
+main>section{margin-bottom:42px;scroll-margin-top:22px}.section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:0 0 13px}.section-head h2{font-size:clamp(21px,2.7vw,29px);line-height:1.25;margin:0;font-weight:750}.section-head p{margin:6px 0 0;color:var(--muted)}.period{display:inline-block;border-radius:7px;background:#e2ebf5;color:#304e6a;padding:5px 9px;font-size:12px;font-weight:700;flex:none;white-space:nowrap}.panel{padding:19px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0}.panel h3{margin:0;font-size:17px;line-height:1.4}.sub,.note{color:var(--muted);font-size:13px}.sub{margin:4px 0 12px}.note{margin:12px 0 0}.panel+.detail,.panel+.panel.detail,.split+.detail,.metrics+.panel,.metrics+.split,.split+.split,.priority+.panel,.panel+.split{margin-top:13px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.metrics.three{grid-template-columns:repeat(3,minmax(0,1fr))}.metric{background:white;border:1px solid var(--line);border-radius:13px;padding:15px 16px;box-shadow:var(--shadow);min-width:0}.metric.primary{background:#1762b8;color:white;border-color:#1762b8}.metric .label{font-weight:650;font-size:13px;line-height:1.4}.metric .value{font-size:clamp(27px,3.4vw,38px);line-height:1.15;letter-spacing:-.035em;font-weight:800;font-variant-numeric:tabular-nums;margin:7px 0 5px}.metric .unit{font-size:13px;font-weight:550;letter-spacing:0;margin-left:5px}.metric .caption{color:var(--muted);font-size:12px}.metric.primary .caption{color:#e2f0ff}.metric.warn .value{color:var(--red)}.metric.good .value{color:var(--green)}.compact-value .value{font-size:clamp(21px,2.6vw,29px);letter-spacing:-.025em}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:13px}.split.wide-left{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.bars{display:grid;gap:8px}.bar-row{display:grid;grid-template-columns:minmax(100px,1.32fr) minmax(40px,1fr) 34px;align-items:center;gap:10px;font-size:13px}.bar-row strong{text-align:right;font-variant-numeric:tabular-nums}.track,.stack-track{overflow:hidden;background:#eaf0f6;border-radius:4px}.track{height:8px}.track i,.stack-track i{display:block;height:100%;background:var(--bar,var(--blue))}.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0;color:var(--muted);font-size:12px}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:9px;height:9px;background:var(--bar,var(--blue));border-radius:2px}.stack-track{height:17px;display:flex}.stack-track i{border-radius:0}.stack-track i:first-child{border-radius:4px 0 0 4px}.stack-row{display:grid;grid-template-columns:80px minmax(0,1fr) 33px;align-items:center;gap:10px;font-size:13px;margin:9px 0}.stack-row strong{text-align:right}.amount{font-size:clamp(25px,3.2vw,36px);font-weight:800;letter-spacing:-.025em;font-variant-numeric:tabular-nums;margin:0 0 8px}.amount small{font-size:14px;letter-spacing:0}.amount-rows{display:grid;gap:8px;margin-top:12px}.amount-rows div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px}.amount-rows strong{white-space:nowrap}
+.table-wrap{overflow:auto;margin-top:6px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:9px 9px;text-align:left;border-bottom:1px solid #e2eaf1;vertical-align:top}thead th{background:#eef4f9;color:#2c4a66;font-weight:750;white-space:nowrap}tbody tr:hover{background:#f6faff}tfoot td,tfoot th{background:#eef4f9;font-weight:750}td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.nowrap{white-space:nowrap}.detail table{min-width:660px}.compact-table th,.compact-table td{padding:7px}.priority{border:1px solid #ead5b4;border-left:4px solid #ad7419;background:#fff9ed;border-radius:10px;padding:12px 15px;margin-top:13px}.priority strong{color:#784c0a}.priority p{margin:3px 0 0;font-size:13px}.filterbar{display:flex;align-items:end;flex-wrap:wrap;gap:8px;margin:13px 0 7px}.filterbar label{display:grid;gap:3px;color:var(--muted);font-size:12px;font-weight:650;min-width:0}.filterbar label.search{flex:1 1 245px}.filterbar input,.filterbar select{max-width:100%;border:1px solid #c9d7e4;border-radius:8px;padding:7px 9px;background:#fff;color:var(--ink);font-size:13px;min-width:0}.filterbar .btn{align-self:end}.result{margin:3px 0 0;font-size:12px;color:var(--muted)}.empty{color:var(--muted);padding:16px!important}.state{display:inline-block;font-size:12px;padding:2px 6px;border-radius:5px;color:#754609;background:#fff1d7;white-space:nowrap}.state.done{color:#136241;background:#e4f5eb}
+.source-table{min-width:600px}.source-links{padding-left:21px;margin:11px 0 0;font-size:13px;overflow-wrap:anywhere}.source-links li{margin:5px 0}.source-links a{text-underline-offset:3px}.rollup{margin:10px 0 0;color:var(--muted);font-size:13px}.rollup b{color:var(--ink)}
+@media(max-width:1000px){.layout{grid-template-columns:158px minmax(0,1fr);gap:18px}.shell{width:calc(100% - 42px)}.panel{padding:15px}.bar-row{gap:6px}.metrics{gap:8px}.metric{padding:13px}}
+@media(max-width:820px){.layout{display:block;padding-top:0}.side{top:0;z-index:3;background:var(--bg);margin:0 -4px 17px;padding:7px 4px;border-bottom:1px solid var(--line)}.side nav{display:flex;overflow:auto;scrollbar-width:thin;gap:3px}.side a{white-space:nowrap}.side .side-note{display:none}main>section{scroll-margin-top:64px}}
+@media(max-width:610px){.shell{width:calc(100% - 28px)}.mast-top{padding:14px 0}.mast-content{padding:20px 0 25px}.brand{font-size:19px}.brand span{font-size:10px;padding-left:7px;margin-left:6px}.mast p,.section-head p{font-size:13px}.section-head{display:block}.period{margin-top:8px}.metrics,.metrics.three{grid-template-columns:repeat(2,minmax(0,1fr))}.split,.split.wide-left{grid-template-columns:minmax(0,1fr)}.side a{font-size:12px;padding:8px}.amount-rows div{flex-wrap:wrap}.filterbar label{flex:1 1 135px}.filterbar label.search{flex-basis:100%}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{@page{size:A4 landscape;margin:12mm}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white;font-size:12px}.shell{width:100%}.mast-top,.side,.filterbar,.skip-print{display:none!important}.mast-content{padding:10px 14px}.mast h1{font-size:24px}.layout{display:block;padding:10px 0 0}main>section{margin-bottom:18px}.section-head h2{font-size:20px}.panel,.metric{box-shadow:none;padding:10px}.metrics,.metrics.three{grid-template-columns:repeat(4,minmax(0,1fr))}.metric .value{font-size:23px}.split,.split.wide-left{grid-template-columns:repeat(2,minmax(0,1fr))}.metric,.priority,.split>.panel,.section-head{break-inside:avoid}.section-head{break-after:avoid}.detail{break-inside:auto}.table-wrap{overflow:visible}.detail table,.source-table{min-width:0}th,td{padding:5px 6px;font-size:11px}thead{display:table-header-group}tfoot{display:table-row-group}tr{break-inside:avoid}}
+.section-head{margin-bottom:18px}.split,.metrics{gap:16px}
+.panel+.detail,.split+.panel,.metrics+.split,.rollup+.split,.priority+.split{margin-top:18px}
+.panel{padding:22px}.bars{gap:10px}.filterbar{gap:10px}
+.monthly-controls{margin:0 0 18px}.monthly-controls .filterbar{margin:0}.monthly-status .legend{display:grid;gap:8px}.btn:disabled{opacity:.52;cursor:default}
+.chart-divider{border-top:1px solid var(--line);margin-top:17px;padding-top:15px}
+.chart-divider h4{margin:0;color:var(--ink);font-size:14px}
+.ring-chart{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:16px 22px;margin:15px 0 4px}
+.chart-ring{width:129.6px;height:129.6px;border-radius:50%;display:grid;place-items:center;flex:none}
+.chart-ring-center{width:91.2px;height:91.2px;border-radius:50%;display:grid;place-content:center;text-align:center;background:var(--paper);line-height:1.2}
+.chart-ring-center strong{font-size:30px;font-variant-numeric:tabular-nums}.chart-ring-center span{font-size:12px;color:var(--muted)}
+.ring-key{flex:1 1 146px;display:grid;gap:10px;min-width:0;margin:0;padding:0;list-style:none}
+.ring-key li{display:grid;grid-template-columns:10px minmax(0,1fr);gap:8px;align-items:start;font-size:13px;line-height:1.4}
+.ring-key i{width:10px;height:10px;border-radius:3px;margin-top:4px;background:var(--swatch)}
+.ring-key strong{display:inline-block;font-variant-numeric:tabular-nums;margin:2px 6px 0 0}.ring-key small{font-size:12px;color:var(--muted);white-space:nowrap}
+@media(max-width:1000px){.panel{padding:18px}}
+@media(max-width:820px){.side nav button{white-space:nowrap;width:auto;flex:none}}
+@media(max-width:700px){.split,.split.wide-left{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:610px){.mast-top{gap:8px}.brand img{width:106px;height:45px}.brand span{display:none}}
+@media print{.mast-top{display:flex!important;padding:0 14px 5px}.mast-top .btn{display:none}.brand img{width:103px;height:43px}.panel{padding:10px}.ring-chart{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="shell"><div class="mast-top"><div class="brand"><img src="data:image/png;base64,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" alt="DTC Enterprise"><span>DEMO PERFORMANCE</span></div><button class="btn" id="print" type="button">พิมพ์ / บันทึก PDF</button></div><div class="mast-content"><h1>ภาพรวมและติดตามงาน DEMO ปี 2569</h1><p>ติดตามคำขอเปิดงาน สถานะติดตั้ง งานถอดอุปกรณ์ และผลการขาย</p></div></div></header>
+<div class="shell layout">
+<aside class="side"><nav aria-label="เลือกหัวข้อรายงาน" role="tablist" aria-orientation="vertical">
+  <button id="tab-annual" type="button" role="tab" aria-controls="annual" aria-selected="true" tabindex="0">ภาพรวมประจำปี</button>
+  <button id="tab-timing" type="button" role="tab" aria-controls="timing" aria-selected="false" tabindex="-1">คำขอเปิดงาน</button>
+  <button id="tab-november" type="button" role="tab" aria-controls="november" aria-selected="false" tabindex="-1">งานติดตั้ง พ.ย.</button>
+  <button id="tab-overdue" type="button" role="tab" aria-controls="overdue" aria-selected="false" tabindex="-1">งานเกินกำหนด</button>
+  <button id="tab-removal" type="button" role="tab" aria-controls="removal" aria-selected="false" tabindex="-1">งานถอดอุปกรณ์</button>
+  <button id="tab-closed" type="button" role="tab" aria-controls="closed" aria-selected="false" tabindex="-1">ผลการขาย</button>
+</nav><p class="side-note">เลือกหัวข้อเพื่อดูรายละเอียด</p></aside>
+<main>
+<section id="annual" role="tabpanel" aria-labelledby="annual-title tab-annual">
+  <div class="section-head"><div><h2 id="annual-title">ภาพรวมงานติดตั้งทดลอง</h2><p>ขนาดงาน DEMO และสินค้าที่มีการทดลองมากที่สุด</p></div><span class="period">ประจำปี 2569</span></div>
+  <div id="annual-metrics" class="metrics"></div>
+  <p class="rollup">ฝ่ายขายที่เกี่ยวข้อง <b>25 คน</b> · รถเฉลี่ย <b>1.65 คันต่อลูกค้า</b> (142 ÷ 86)</p>
+  <div class="split wide-left">
+    <article class="panel"><h3>สินค้า DEMO ที่มีจำนวนรถสูงสุด</h3><p class="sub">10 อันดับ · หน่วย คัน</p><div class="bars" id="annual-products"></div><p class="note">10 อันดับรวม 119 คัน จากทั้งหมด 142 คัน (83.80%) · สินค้าและระบบอื่นรวม 23 คัน</p></article>
+    <article class="panel"><h3>ฝ่ายขายที่มีจำนวนรถทดลองสูงสุด</h3><p class="sub">5 อันดับ · หน่วย คัน</p><div class="bars" id="annual-sales"></div><div class="chart-divider"><h4>สัดส่วนรถทดลองของฝ่ายขาย</h4><div id="annual-sales-share"></div></div></article>
+  </div>
+</section>
+<section id="timing" role="tabpanel" aria-labelledby="timing-title tab-timing" hidden>
+  <div class="section-head"><div><h2 id="timing-title">คำขอเปิดงานตามช่วงของเดือน</h2><p>นับรายการตามวันเปิดงาน DEMO ในตารางต้นทาง</p></div><span class="period">ก.ค.–พ.ย. 2569</span></div>
+  <div class="metrics three" id="timing-metrics"></div>
+  <div class="split" id="timing-split">
+    <article class="panel"><h3>สัดส่วนคำขอตามช่วงวันที่</h3><div id="timing-share"></div><div class="chart-divider"><h4>จำนวนคำขอเปิดงานรายเดือน</h4><p class="sub">ความยาวแท่งเทียบกับเดือนที่มีคำขอสูงสุด · หน่วย รายการ</p><div id="timing-legend" class="legend"></div><div id="timing-bars"></div></div></article>
+    <article class="panel"><h3>รายละเอียดรายเดือน</h3><div class="table-wrap" tabindex="0" aria-label="ตารางรายละเอียดคำขอเปิดงาน" id="timing-table"></div><p class="note">รายการ 117 เปิดงานวันที่ 31 ส.ค. จึงนับในเดือนสิงหาคม ส่วนรายการเดือนกันยายน 1 รายการที่ไม่ระบุวันเปิดงานอยู่นอกฐาน 61 รายการ</p></article>
+  </div>
+</section>
+<section id="november" role="tabpanel" aria-labelledby="november-title tab-november" hidden>
+  <div class="section-head"><div><h2 id="november-title">งานติดตั้งทดลองเดือนพฤศจิกายน</h2><p>สถานะงานตามตารางต้นทาง · ตัวเลข กราฟ และ CSV ใช้รายการที่แสดงตามตัวกรอง</p></div><span class="period">พ.ย. 2569</span></div>
+  <div id="november-controls" class="panel monthly-controls skip-print"></div>
+  <div id="november-metrics" class="metrics"></div>
+  <div class="split">
+    <article class="panel"><h3>สัดส่วนรถตามกลุ่มสินค้า</h3><div id="november-mix"></div></article>
+    <article class="panel monthly-status"><h3>สถานะงานติดตั้งทดลอง</h3><div id="november-status"></div></article>
+  </div>
+  <article class="panel"><h3>จำนวนรถตามรุ่นสินค้า</h3><p class="sub">หน่วย คัน</p><div id="november-products" class="bars"></div></article>
+  <article class="panel detail"><h3>รายละเอียดงานติดตั้งทดลอง</h3><div id="november-detail"></div><p class="note">ชื่อบริษัทใช้รูปแบบย่อตามไฟล์ต้นทาง</p></article>
+</section>
+<section id="overdue" role="tabpanel" aria-labelledby="overdue-title tab-overdue" hidden>
+  <div class="section-head"><div><h2 id="overdue-title">งานติดตั้งทดลองเกินกำหนด</h2><p>สถานะตามรายงานต้นทาง ระยะเวลาที่แสดงคืออายุการติดตั้งโดยประมาณ</p></div><span class="period">ณ 1 ธ.ค. 2569</span></div>
+  <div class="metrics" id="overdue-metrics"></div>
+  <div class="priority"><strong>กลุ่มที่ติดตั้งตั้งแต่ 6 เดือนขึ้นไปมี 5 คัน ใน 2 บริษัท</strong><p>บริษัท ทีพีไอ โพลีน จำกัด 2 คัน (คุณนิลุบล) และ Lao Brewery Co., Ltd 3 คัน (คุณปภาวี)</p></div>
+  <div class="split">
+    <article class="panel"><h3>ช่วงระยะเวลาที่ติดตั้งอุปกรณ์</h3><div id="overdue-age-share"></div><div class="table-wrap" tabindex="0" aria-label="ตารางช่วงระยะเวลาติดตั้ง" id="overdue-aging"></div><p class="note">รายงานต้นทางระบุระยะเวลาติดตั้ง ส่วนจำนวนวันที่เกินกำหนดยังไม่มีข้อมูล</p></article>
+    <article class="panel"><h3>รถเกินกำหนดตามฝ่ายขาย</h3><p class="sub">11 ผู้รับผิดชอบ · หน่วย คัน</p><div class="bars" id="overdue-sales"></div></article>
+  </div>
+  <article class="panel detail"><h3>รายละเอียดรายบริษัท</h3><p class="sub">เรียงตามระยะเวลาติดตั้งจากนานไปน้อย</p><div id="overdue-detail"></div></article>
+</section>
+<section id="removal" role="tabpanel" aria-labelledby="removal-title tab-removal" hidden>
+  <div class="section-head"><div><h2 id="removal-title">งานถอดอุปกรณ์</h2><p>สถานะการถอดตามรายงานเดือนพฤศจิกายน · กราฟและสัดส่วนใช้จำนวนรถ</p></div><span class="period">พ.ย. 2569</span></div>
+  <div class="metrics" id="removal-metrics"></div>
+  <div class="split">
+    <article class="panel"><h3>สถานะการถอดอุปกรณ์</h3><div id="removal-status-share"></div><div class="table-wrap" tabindex="0" aria-label="ตารางสถานะถอดอุปกรณ์" id="removal-status"></div><p class="note">รถในรายงานแบ่งเป็น MDVR 21 คัน และ GPS 5 คัน ครอบคลุม 9 รุ่นสินค้า</p></article>
+    <article class="panel"><h3>จำนวนรถตามรุ่นสินค้า</h3><p class="sub">หน่วย คัน</p><div class="bars" id="removal-models"></div></article>
+  </div>
+  <article class="panel detail"><h3>สถานะการถอดตามฝ่ายขาย</h3><div class="table-wrap" tabindex="0" aria-label="ตารางงานถอดตามฝ่ายขาย" id="removal-sales"></div></article>
+  <article class="panel detail"><h3>รายละเอียดงานถอดอุปกรณ์</h3><div id="removal-detail"></div></article>
+</section>
+<section id="closed" role="tabpanel" aria-labelledby="closed-title tab-closed" hidden>
+  <div class="section-head"><div><h2 id="closed-title">ผลการขายจากงานติดตั้งทดลอง</h2><p>รายงานผลของงานที่ปิดงานติดตั้งแล้ว และยอดขายที่เกิดขึ้นในปี 2569</p></div><span class="period">ประจำปี 2569</span></div>
+  <div class="metrics" id="closed-metrics"></div>
+  <div class="split">
+    <article class="panel"><h3>สัดส่วนผลการปิดการขาย</h3><p class="sub">ฐานเฉพาะงานที่ทราบผลแล้ว 67 งาน</p><div id="outcome-graph"></div><p class="note">งานรอติดตามผล 21 งานอยู่นอกฐานคำนวณอัตราปิดการขาย จาก 88 งานในรายงานผลขาย</p></article>
+    <article class="panel"><h3>ยอดขายที่เกิดขึ้นในปี 2569</h3><div id="revenue-graph"></div></article>
+  </div>
+  <article class="panel detail"><h3>รายละเอียดผลการขายตามฝ่ายขาย</h3><p class="sub">เรียงตามจำนวนงานติดตามผล แล้วตามจำนวนงานทั้งหมด · ข้อมูลต้นทางแจกแจงถึงระดับฝ่ายขาย</p><div id="closed-detail"></div></article>
+</section>
+<section id="sources" aria-labelledby="sources-title">
+  <div class="section-head"><div><h2 id="sources-title">ฐานนับและแหล่งข้อมูล</h2><p>ใช้ฐานในแต่ละแถวเมื่ออ่านตัวเลขข้ามหัวข้อ</p></div></div>
+  <article class="panel"><div class="table-wrap" tabindex="0" aria-label="ตารางฐานนับและช่วงเวลา"><table class="source-table"><thead><tr><th scope="col">หัวข้อ</th><th scope="col">ช่วงเวลา</th><th scope="col">ฐานนับและขอบเขต</th></tr></thead><tbody>
+    <tr><th scope="row">ภาพรวมติดตั้งทดลอง</th><td>ปี 2569</td><td>105 รายการ ไม่รวมงานยกเลิก · รถ 142 คัน · ลูกค้า 86 ราย</td></tr>
+    <tr><th scope="row">คำขอเปิดงาน</th><td>ก.ค.–พ.ย. 2569</td><td>คำขอที่มีวันเปิดงาน 61 รายการ</td></tr>
+    <tr><th scope="row">งานติดตั้งเดือนพฤศจิกายน</th><td>พ.ย. 2569</td><td>10 รายการตามตารางสถานะติดตั้ง · ลูกค้า 8 ราย · รถ 14 คัน รวมรถรอติดตั้ง · สัดส่วนคำนวณจากจำนวนรถตามตัวกรอง</td></tr>
+    <tr><th scope="row">งานเกินกำหนด</th><td>ณ 1 ธ.ค. 2569</td><td>14 บริษัท · รถ 21 คัน · อายุการติดตั้งตามต้นทาง</td></tr>
+    <tr><th scope="row">งานถอดอุปกรณ์</th><td>พ.ย. 2569</td><td>16 รายการ · ลูกค้า 15 ราย · รถ 26 คัน · อัตราถอดแล้วใช้ฐานจำนวนรถ</td></tr>
+    <tr><th scope="row">ผลการขาย</th><td>ปี 2569</td><td>88 งานในรายงานผลขาย · ฐานอัตราปิดการขาย 67 งานที่ทราบผล · ยอดขายรวมจากงานทดลองปี 2568 และ 2569 ที่ขายได้ในปี 2569</td></tr>
+  </tbody></table></div><p class="note">ไฟล์ต้นทางไม่มีรหัสงานร่วมสำหรับจับคู่รายการข้ามรายงาน ชื่อบุคคลและบริษัทใช้ตามไฟล์ต้นทาง</p><details style="margin-top:12px"><summary>เปิดรายชื่อไฟล์ต้นทางทั้ง 6 ไฟล์</summary><ol id="source-links" class="source-links"></ol></details></article>
+</section>
+</main>
+</div>
+<noscript><p class="shell">โปรดเปิด JavaScript ในเบราว์เซอร์เพื่อดูตารางและกราฟ</p></noscript>
+<script type="application/json" id="source-data">{"timing":[{"month":7,"name":"กรกฎาคม","early":7,"middle":5,"late":4},{"month":8,"name":"สิงหาคม","early":5,"middle":3,"late":2},{"month":9,"name":"กันยายน","early":1,"middle":9,"late":4},{"month":10,"name":"ตุลาคม","early":0,"middle":7,"late":4},{"month":11,"name":"พฤศจิกายน","early":0,"middle":5,"late":5}],"closed":[["คุณปภาวี",3,6,1],["คุณนิลุบล",4,2,2],["คุณกรกันยา",4,3,1],["คุณฐิติมา",0,1,0],["คุณปณิธาน",0,5,2],["คุณชาญ",1,1,3],["คุณกัญญาพัชญ์",4,1,1],["คุณกัญญาภรณ์",0,1,2],["คุณธงชัย",0,3,1],["คุณกมลพรรณ",2,1,0],["คุณทัศนา",2,3,0],["คุณชญาน์นันท์",2,0,2],["คุณณัญณัฏฐ์",0,1,0],["คุณสิริพร",2,1,1],["คุณอามีน",0,1,2],["คุณโชติกา",0,1,0],["คุณณัฐพัชร์",0,2,1],["คุณณัฐพนธ์",1,0,1],["คุณปันทยา",1,1,0],["คุณวุฒิชัย",1,1,0],["กฤษติญา",0,0,1],["คุณกฤตธี",0,1,0],["คุณณิชารัศม์",0,1,0],["คุณปภาวดี",0,1,0],["คุณภัสร์สรณ",0,1,0],["คุณรัฏภูมิ",0,1,0]],"overdue":[["บริษัท ทีพีไอ โพลีน จำกัด","คุณนิลุบล",2,"GPS Tracker for Forklift","29 เม.ย. 2569","7 เดือน 2 วัน",0],["Lao Brewery Co., Ltd","คุณปภาวี",3,"GPS Tracker for Forklift","28 พ.ค. 2569","6 เดือน 3 วัน",0],["บริษัท ชีวล คอนสตรัคชั่น เซอร์วิสเซส แอนด์ โปรดักส์","คุณนิลุบล",3,"SWE","11 มิ.ย. 2569","5 เดือน 20 วัน",1],["บริษัท เพชรศรีวิชัย จำกัด (มหาชน)","คุณอามีน",1,"Smart Eye Pro","17 ก.ค. 2569","4 เดือน 14 วัน",1],["บริษัท ประดิษฐ์ รุ่งเรืองทัวร์","คุณกรกันยา",1,"BSD","31 ก.ค. 2569","4 เดือน 1 วัน",1],["บริษัท เน็กซ์ พอยท์ จำกัด (มหาชน)","คุณณัญณัฏฐ์",1,"SWE + Can Bus","18 ก.ย. 2569","2 เดือน 13 วัน",2],["บริษัท อินเตอร์-ทรานสปอร์ต จำกัด","คุณปณิธาน",1,"Smart D-8","19 ก.ย. 2569","2 เดือน 12 วัน",2],["บริษัท ทีทีเค เอเชียทรานสปอร์ต จำกัด","คุณชาญ",1,"Smart Eye Pro","30 ก.ย. 2569","2 เดือน 1 วัน",2],["บริษัท จำลองกรุ๊ป จำกัด","คุณโชติกา",2,"Smart D200","1 ต.ค. 2569","2 เดือน",2],["บริษัท มัยท์บายปิโตเลียม จำกัด","คุณกัญญาภรณ์",1,"Smart Eye Pro","8 ต.ค. 2569","1 เดือน 23 วัน",3],["บริษัท เอฟแอลเอส ทรานสปอร์ต จำกัด","คุณปภาวี",2,"Solar Assets","8 ต.ค. 2569","1 เดือน 23 วัน",3],["บริษัท ฟุคุยะมะ แกรนด์ โลจิสติกส์ (ประเทศไทย) จำกัด","คุณกัญญาภรณ์",1,"Smart D-8","15 ต.ค. 2569","1 เดือน 16 วัน",3],["บริษัท กู๊ดเยียร์ (ประเทศไทย) จำกัด (มหาชน)","คุณกัญญาพัชญ์",1,"Smart Eye Pro","17 ต.ค. 2569","1 เดือน 14 วัน",3],["บริษัท โอเคบัส ทรานสปอร์ต จำกัด","คุณฐิติมา",1,"Smart D-8","20 ต.ค. 2569","1 เดือน 11 วัน",3]],"removal":[{"id":1,"customer":"บริษัท วูเทคโลจิสติกส์ไทย จำกัด (สำนักงานใหญ่)","status":"รอ PC นัดถอด","sales":"คุณฐิติมา","qty":2,"group":"MDVR","model":"Smart D-8"},{"id":2,"customer":"บริษัท เจ.อาร์.ที. ทรานสปอร์ต (ไทยแลนด์) จำกัด","status":"รอถอด","sales":"คุณกรกันยา","qty":1,"group":"MDVR","model":"Smart D-4"},{"id":3,"customer":"เทศบาลนครแหลมฉบัง","status":"ถอดแล้ว","sales":"กฤษติญา","qty":3,"group":"MDVR","model":"Smart Eye Plus"},{"id":4,"customer":"บริษัท โลจิเทม (ประเทศไทย) จำกัด","status":"รอ PC นัดถอด","sales":"คุณชญาน์นันท์","qty":1,"group":"MDVR","model":"Smart Eye Pro"},{"id":5,"customer":"เทศบาลนครนครราชสีมา","status":"ถอดแล้ว","sales":"คุณกมลพรรณ","qty":1,"group":"MDVR","model":"Smart D200"},{"id":6,"customer":"บริษัท โชติฐกรณ์พิบูลย์ จำกัด","status":"รอ PC นัดถอด","sales":"คุณธงชัย","qty":1,"group":"GPS","model":"SWE for DLT"},{"id":7,"customer":"บริษัท โชติฐกรณ์พิบูลย์ จำกัด","status":"รอ PC นัดถอด","sales":"คุณธงชัย","qty":1,"group":"MDVR","model":"Smart D200"},{"id":8,"customer":"บริษัท เฮกซ่าเอสส์แมน (ไทยแลนด์)","status":"รอถอด","sales":"คุณสิริพร","qty":1,"group":"GPS","model":"GPS Tracker for Forklift"},{"id":9,"customer":"บริษัท ฟุคุยะมะ ทรานสปอร์ตติ้ง (ประเทศไทย) จำกัด","status":"รอถอด","sales":"คุณกรกันยา","qty":2,"group":"MDVR","model":"DTRACK-A"},{"id":10,"customer":"นางสาว ลลิตพรรณ พฤกษ์พัฒนรักษ์","status":"ถอดแล้ว","sales":"คุณกัญญาพัชญ์","qty":1,"group":"MDVR","model":"Smart D200"},{"id":11,"customer":"บริษัท เอเชีย ไพโอเนียร์ โลจิสติกส์ จำกัด","status":"ถอดแล้ว","sales":"คุณกัญญาภรณ์","qty":3,"group":"MDVR","model":"Smart D-8"},{"id":12,"customer":"บริษัท อิตาเลียนไทย ดีเวล๊อปเมนต์ จำกัด (มหาชน)","status":"รอ PC นัดถอด","sales":"คุณกมลพรรณ","qty":1,"group":"MDVR","model":"Smart D-8"},{"id":13,"customer":"บริษัท โชคชัยอารีย์ แทรเวล กรุ๊ป จำกัด","status":"ถอดแล้ว","sales":"คุณกรกันยา","qty":1,"group":"MDVR","model":"Smart D-8"},{"id":14,"customer":"บริษัท แฟลช เอ็กซ์เพรส จำกัด (สำนักงานใหญ่)","status":"ถอดแล้ว","sales":"คุณชญาน์นันท์","qty":3,"group":"MDVR","model":"Smart D200"},{"id":15,"customer":"บจก.นาเฮงคอนกรีต 1992","status":"ถอดแล้ว","sales":"คุณชาญ","qty":3,"group":"GPS","model":"SWE + Can Bus"},{"id":16,"customer":"บริษัท วันทูเทรดดิ้ง จำกัด","status":"ถอดแล้ว","sales":"คุณปณิธาน","qty":1,"group":"MDVR","model":"Smart D-8"}],"products":[["Smart D-8",31],["Smart D200",20],["Smart Eye Pro",12],["Smart D200 With AI",11],["Solar Assets",10],["SWE",9],["Blue Box V.3",7],["GPS Tracker for Forklift",7],["Smart Eye Plus",6],["DTRACK-M",6]],"annualSales":[["คุณนิลุบล",19],["คุณปภาวี",15],["คุณฐิติมา",13],["คุณชาญ",12],["คุณกรกันยา",11]],"november":[["กุ้งอนันต์กิจ","ดำเนินการอยู่","GPS","Blue Box V.3",1],["กุ้งอนันต์กิจ","ดำเนินการอยู่","MDVR","Smart D200",1],["ดั๊บเบิ้ล เอ (1991)","ดำเนินการอยู่","MDVR","Smart Eye Pro",2],["ดั๊บเบิ้ล เอ (1991)","ดำเนินการอยู่","MDVR","DTRACK-4AI",2],["ผลิตอาหารเซ็นทรัล","ดำเนินการอยู่","GPS","DTRACK",2],["เจ.ว.ร์.ที. ทรานสปอร์ต","ดำเนินการอยู่","GPS","SWE + Can Bus",1],["ส.รุ่งเรือง แมชชีนเนอรี่","รอติดตั้ง","MDVR","Smart D-8",1],["ทีพีไอ โพลีน BATCHING PLANT","รอติดตั้ง","MDVR","Smart D-4",2],["เอื้อปัญญาทรานสปอร์ต (2004)","ดำเนินการอยู่","MDVR","Smart D200",1],["ไมโครอินชัวร์ โบรกเกอร์","ดำเนินการอยู่","MDVR","Smart Eye Plus",1]],"sources":[{"key":"november","name":"DEMO_Dashboard_November_2026(1).html","id":"libfile_fde3_f-379b27f6a0c48191b8f32d58dd4c2877_724a4df108e881918f6ea116c7928d45"},{"key":"annual","name":"DEMO_Annual_Overview_2569_Redesigned.html","id":"libfile_fde3_f-41d3cd65ca6c819191bec2824ecd6987_724a4df108e881918f6ea116c7928d45"},{"key":"timing","name":"DEMO_Installation_Request_Timing_Jul_Nov_2026.html","id":"libfile_fde3_f-aef58240c7a881918a6217085e28f2b0_724a4df108e881918f6ea116c7928d45"},{"key":"closed","name":"DEMO_Closed_Installation_Sales_Dashboard_2569.html","id":"libfile_fde3_f-78e79715c1548191b35c0c2ae20a7fe8_724a4df108e881918f6ea116c7928d45"},{"key":"overdue","name":"DEMO_Overdue_Dashboard_1_Dec_2026.html","id":"libfile_fde3_f-978d60dc6eb8819187f9a7496b111832_724a4df108e881918f6ea116c7928d45"},{"key":"removal","name":"DEMO_Removal_Dashboard_November_2026.html","id":"libfile_fde3_f-4d5702e0508c8191841cd95fd867c5c8_724a4df108e881918f6ea116c7928d45"}]}</script>
+<script>
+'use strict';
+
+const byId = id => document.getElementById(id);
+const data = JSON.parse(byId('source-data').textContent);
+const format = new Intl.NumberFormat('en-US');
+const n = value => format.format(value);
+const percent = (value, base) => `${(base ? 100 * value / base : 0).toFixed(2)}%`;
+const sum = (items, getValue) => items.reduce((total, item) => total + getValue(item), 0);
+const unique = (items, getValue) => new Set(items.map(getValue)).size;
+const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const searchKey = value => String(value).normalize('NFC').trim().toLocaleLowerCase('th');
+const blue = '#176bd1';
+const teal = '#087e80';
+const green = '#227b51';
+const amber = '#946109';
+const red = '#a84638';
+
+function grouped(items, key, value) {
+  const totals = new Map();
+  for (const item of items) {
+    const label = key(item);
+    totals.set(label, (totals.get(label) || 0) + value(item));
+  }
+  return Array.from(totals).sort((a, b) => b[1] - a[1]);
+}
+
+function metrics(id, entries) {
+  byId(id).innerHTML = entries.map(([label, value, unit, description, style='']) => `<article class="metric ${style}"><div class="label">${label}</div><div class="value">${value}${unit ? `<span class="unit">${unit}</span>` : ''}</div><div class="caption">${description}</div></article>`).join('');
+}
+
+function barList(id, entries, limit = Math.max(...entries.map(row => row[1]), 1)) {
+  byId(id).innerHTML = entries.map(([label, value, color = blue]) => `<div class="bar-row"><span>${escapeHtml(label)}</span><span class="track" aria-hidden="true"><i style="width:${100 * value / limit}%;--bar:${color}"></i></span><strong>${n(value)}</strong></div>`).join('');
+}
+
+function stack(parts, base, label) {
+  return `<div class="stack-track" role="img" aria-label="${escapeHtml(label)}">${parts.filter(([value]) => value > 0).map(([value, color]) => `<i style="width:${100 * value / base}%;--bar:${color}"></i>`).join('')}</div>`;
+}
+
+function legend(entries) {
+  return entries.map(([label, color]) => `<span><i style="--bar:${color}" aria-hidden="true"></i>${escapeHtml(label)}</span>`).join('');
+}
+
+function ringChart(id, parts, unit) {
+  const total = sum(parts, ([, count]) => count);
+  let cumulative = 0;
+  const segments = parts.filter(([, count]) => count > 0).map(([, count, color]) => {
+    const start = 100 * cumulative / total;
+    cumulative += count;
+    return `${color} ${start}% ${100 * cumulative / total}%`;
+  });
+  const fill = segments.length ? `conic-gradient(${segments.join(',')})` : '#eaf0f6';
+  const labels = parts.map(([label, count, color]) => `<li><i style="--swatch:${color}" aria-hidden="true"></i><div><div>${escapeHtml(label)}</div><strong>${n(count)} ${unit}</strong><small>${percent(count, total)}</small></div></li>`).join('');
+  byId(id).innerHTML = `<div class="ring-chart"><div class="chart-ring" style="background:${fill}" aria-hidden="true"><div class="chart-ring-center"><strong>${n(total)}</strong><span>${unit}</span></div></div><ul class="ring-key">${labels}</ul></div>`;
+}
+
+function table(headers, rows, {numeric = [], footer = [], classes = [], render = {}} = {}) {
+  const cells = (row, tag) => row.map((value, index) => {
+    const cellClass = [numeric.includes(index) ? 'num' : '', classes[index]].filter(Boolean).join(' ');
+    const display = tag === 'td' && render[index] ? render[index](value) : escapeHtml(typeof value === 'number' ? n(value) : value);
+    return `<${tag}${tag === 'th' ? ' scope="col"' : ''}${cellClass ? ` class="${cellClass}"` : ''}>${display}</${tag}>`;
+  }).join('');
+  const body = rows.length ? rows.map(row => `<tr>${cells(row, 'td')}</tr>`).join('') : `<tr><td class="empty" colspan="${headers.length}">ไม่พบข้อมูลตามตัวกรอง</td></tr>`;
+  const foot = footer.length ? `<tfoot><tr>${footer.map((value, i) => i === 0 ? `<th scope="row">${escapeHtml(value)}</th>` : `<td${numeric.includes(i) ? ' class="num"' : ''}>${escapeHtml(typeof value === 'number' ? n(value) : value)}</td>`).join('')}</tr></tfoot>` : '';
+  return `<table><thead><tr>${cells(headers, 'th')}</tr></thead><tbody>${body}</tbody>${foot}</table>`;
+}
+
+function downloadCsv(name, headers, rows) {
+  const quote = value => {
+    const text = String(value);
+    const safe = typeof value === 'string' && /^\s*[=+@-]/.test(text) ? `'${text}` : text;
+    return '"' + safe.replace(/"/g, '""') + '"';
+  };
+  const csv = '\ufeff' + [headers, ...rows].map(row => row.map(quote).join(',')).join('\r\n');
+  const url = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = name;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function detail(id, config) {
+  const target = byId(id);
+  const controls = config.controlsId ? byId(config.controlsId) : target;
+  const {items, filters = [], headers, fields, toRow, name, settings, result, placeholder} = config;
+  const selectors = filters.map(([label, getValue]) => {
+    const choices = [...new Set(items.map(getValue))];
+    return `<label>${escapeHtml(label)}<select><option value="">ทั้งหมด</option>${choices.map(choice => `<option value="${escapeHtml(choice)}">${escapeHtml(choice)}</option>`).join('')}</select></label>`;
+  }).join('');
+  target.innerHTML = `<p class="result" aria-live="polite"></p><div class="table-wrap" tabindex="0" aria-label="${escapeHtml(config.tableLabel)}"></div>`;
+  controls.insertAdjacentHTML('afterbegin', `<div class="filterbar"><label class="search">ค้นหา<input type="search" placeholder="${escapeHtml(placeholder)}"></label>${selectors}<button class="btn" type="button" data-action="clear">ล้างตัวกรอง</button><button class="btn" type="button" data-action="csv">ดาวน์โหลด CSV</button></div>`);
+  const input = controls.querySelector('input');
+  const selects = [...controls.querySelectorAll('select')];
+  const display = target.querySelector('.table-wrap');
+  const resultText = target.querySelector('.result');
+  const download = controls.querySelector('[data-action=csv]');
+  let visible = [];
+  function update() {
+    const query = searchKey(input.value);
+    visible = items.filter(item => selects.every((select, i) => !select.value || filters[i][1](item) === select.value) && searchKey(fields(item).join(' ')).includes(query));
+    display.innerHTML = table(headers, visible.map(toRow), settings);
+    resultText.textContent = result(visible);
+    download.disabled = visible.length === 0;
+    config.onFilter?.(visible);
+  }
+  input.addEventListener('input', update);
+  selects.forEach(select => select.addEventListener('change', update));
+  controls.querySelector('[data-action=clear]').addEventListener('click', () => {
+    input.value = '';
+    selects.forEach(select => { select.value = ''; });
+    update();
+    input.focus();
+  });
+  download.addEventListener('click', () => downloadCsv(name, headers, visible.map(toRow)));
+  update();
+}
+
+const annualVehicles = 142;
+metrics('annual-metrics', [
+  ['รถติดตั้งทดลอง', n(annualVehicles), 'คัน', 'รวมทุกสินค้าและระบบ', 'primary'],
+  ['ลูกค้า DEMO', '86', 'ราย', 'บริษัท หน่วยงาน และบุคคลธรรมดา'],
+  ['งานติดตั้งทดลอง', '105', 'รายการ', 'ไม่รวมงานยกเลิก'],
+  ['สินค้าและระบบ', '19', 'ประเภท', 'ตามการจัดกลุ่มในรายงานต้นทาง'],
+]);
+barList('annual-products', data.products);
+barList('annual-sales', data.annualSales);
+const leadingSalesVehicles = sum(data.annualSales, ([, count]) => count);
+ringChart('annual-sales-share', [
+  ['ฝ่ายขาย 5 อันดับแรก', leadingSalesVehicles, blue],
+  ['ฝ่ายขายรายอื่น', annualVehicles - leadingSalesVehicles, teal],
+], 'คัน');
+
+const novemberRows = data.november.map(([customer, status, group, product, vehicles], index) => ({
+  id: index + 1, customer, status, group, product, vehicles,
+}));
+
+function renderNovember(rows) {
+  const total = sum(rows, row => row.vehicles);
+  const gps = sum(rows.filter(row => row.group === 'GPS'), row => row.vehicles);
+  const mdvr = total - gps;
+  const active = sum(rows.filter(row => row.status === 'ดำเนินการอยู่'), row => row.vehicles);
+  const pending = total - active;
+  metrics('november-metrics', [
+    ['รถในรายการ', n(total), 'คัน', 'รวมรถดำเนินการอยู่และรอติดตั้ง', 'primary'],
+    ['ลูกค้า DEMO', n(unique(rows, row => row.customer)), 'ราย', ''],
+    ['รายการงานทดลอง', n(rows.length), 'รายการ', 'นับตามแถวข้อมูล'],
+    ['รุ่นสินค้า', n(unique(rows, row => row.product)), 'รุ่น', ''],
+  ]);
+  ringChart('november-mix', [['GPS', gps, blue], ['MDVR', mdvr, teal]], 'คัน');
+  const status = [[`ดำเนินการอยู่ ${n(active)} คัน · ${percent(active, total)}`, green], [`รอติดตั้ง ${n(pending)} คัน · ${percent(pending, total)}`, amber]];
+  byId('november-status').innerHTML = `<div class="legend">${legend(status)}</div>${stack([[active, green], [pending, amber]], total, status.map(([label]) => label).join(' · '))}`;
+  const modelGroups = new Map(rows.map(row => [row.product, row.group]));
+  const models = grouped(rows, row => row.product, row => row.vehicles);
+  barList('november-products', models.map(([product, count]) => [product, count, modelGroups.get(product) === 'GPS' ? blue : teal]));
+  if (!models.length) byId('november-products').textContent = 'ไม่พบรุ่นสินค้าตามตัวกรอง';
+}
+
+detail('november-detail', {
+  items: novemberRows, controlsId: 'november-controls', onFilter: renderNovember,
+  filters: [['กลุ่มสินค้า', row => row.group], ['สถานะงาน', row => row.status]],
+  fields: row => [row.customer, row.product, row.group, row.status],
+  toRow: row => [row.id, row.customer, row.status, row.group, row.product, row.vehicles],
+  headers: ['ลำดับ', 'ลูกค้า', 'สถานะงาน', 'กลุ่มสินค้า', 'รุ่นสินค้า', 'รถ (คัน)'],
+  name: 'DEMO_November_2026.csv',
+  settings: {numeric:[0,5], render:{2:value => `<span class="state${value === 'ดำเนินการอยู่' ? ' done' : ''}">${escapeHtml(value)}</span>`}},
+  result: rows => `แสดง ${n(rows.length)} จาก ${n(novemberRows.length)} รายการ · รถ ${n(sum(rows, row => row.vehicles))} คัน`,
+  placeholder: 'ชื่อลูกค้า หรือรุ่นสินค้า', tableLabel: 'ตารางรายละเอียดงานติดตั้งทดลองเดือนพฤศจิกายน',
+});
+
+const timing = data.timing.map(({name, early, middle, late}) => [name, early, middle, late, early + middle + late]);
+const timingTotals = [1, 2, 3, 4].map(index => sum(timing, row => row[index]));
+const timingMax = Math.max(...timing.map(row => row[4]));
+const [early, middle, late, openings] = timingTotals;
+ringChart('timing-share', [
+  ['วันที่ 1–10', early, blue], ['วันที่ 11–20', middle, teal], ['วันที่ 21–สิ้นเดือน', late, amber],
+], 'รายการ');
+metrics('timing-metrics', [
+  ['คำขอที่มีวันเปิดงาน', n(openings), 'รายการ', 'รวม 5 เดือนตามตาราง', 'primary'],
+  ['ช่วงกลางเดือน', n(middle), 'รายการ', `${percent(middle, openings)} ของรายการที่ระบุวัน`],
+  ['เดือนที่มีคำขอสูงสุด', n(timingMax), 'รายการ', timing.find(row => row[4] === timingMax)[0] + ' 2569'],
+]);
+byId('timing-legend').innerHTML = legend([['วันที่ 1–10', blue], ['วันที่ 11–20', teal], ['วันที่ 21–สิ้นเดือน', amber]]);
+byId('timing-bars').innerHTML = timing.map(([label, first, mid, last, total]) => `<div class="stack-row"><span>${label}</span>${stack([[first, blue], [mid, teal], [last, amber]], timingMax, `${label} ต้นเดือน ${first} กลางเดือน ${mid} ปลายเดือน ${last} รายการ`)}<strong>${total}</strong></div>`).join('');
+byId('timing-table').innerHTML = table(['เดือน', '1–10', '11–20', '21–สิ้นเดือน', 'รวม'], timing, {numeric:[1,2,3,4], footer:['รวม',early,middle,late,openings]});
+
+const overdueVehicles = sum(data.overdue, row => row[2]);
+const overdueCompanies = unique(data.overdue, row => row[0]);
+const overdueSales = grouped(data.overdue, row => row[1], row => row[2]);
+const agingLabels = ['ตั้งแต่ 6 เดือน', '3 เดือน ถึงน้อยกว่า 6 เดือน', '2 เดือน ถึงน้อยกว่า 3 เดือน', '1 เดือน ถึงน้อยกว่า 2 เดือน'];
+const ageRows = agingLabels.map((label, index) => {
+  const rows = data.overdue.filter(row => row[6] === index);
+  const vehicles = sum(rows, row => row[2]);
+  return [label, unique(rows, row => row[0]), vehicles, percent(vehicles, overdueVehicles)];
+});
+metrics('overdue-metrics', [
+  ['รถในรายการเกินกำหนด', n(overdueVehicles), 'คัน', 'สถานะ ณ 1 ธ.ค. 2569', 'warn'],
+  ['บริษัทที่มีงานเกินกำหนด', n(overdueCompanies), 'บริษัท', 'ตามรายชื่อในรายงาน'],
+  ['ฝ่ายขายที่รับผิดชอบ', n(overdueSales.length), 'คน', ''],
+  ['ติดตั้งนานที่สุด', data.overdue[0][5], '', 'บริษัท ทีพีไอ โพลีน จำกัด', 'compact-value'],
+]);
+const ageColors = [red, amber, blue, teal];
+ringChart('overdue-age-share', ageRows.map(([label, , vehicles], i) => [label, vehicles, ageColors[i]]), 'คัน');
+byId('overdue-aging').innerHTML = table(['อายุติดตั้ง', 'บริษัท', 'คัน', '% ของรถ'], ageRows, {numeric:[1,2,3], footer:['รวม',overdueCompanies,overdueVehicles,'100.00%']});
+barList('overdue-sales', overdueSales.map(([label, count]) => [label, count, red]));
+detail('overdue-detail', {
+  items: data.overdue.map((row, index) => [index + 1, ...row]),
+  filters: [['อายุติดตั้ง', row => agingLabels[row[7]]], ['ฝ่ายขาย', row => row[2]]],
+  fields: row => row.slice(1, 7), toRow: row => row.slice(0, 7),
+  headers: ['ลำดับ', 'บริษัท / หน่วยงาน', 'ฝ่ายขาย', 'รถ (คัน)', 'สินค้า', 'วันที่ติดตั้ง', 'อายุติดตั้งโดยประมาณ'],
+  name: 'DEMO_Overdue_2569.csv', settings: {numeric:[0,3],classes:{2:'nowrap',5:'nowrap',6:'nowrap'}},
+  result: rows => `แสดง ${n(rows.length)} จาก ${n(data.overdue.length)} บริษัท · รถ ${n(sum(rows, row => row[3]))} คัน`,
+  placeholder: 'บริษัท ฝ่ายขาย หรือสินค้า', tableLabel: 'ตารางรายละเอียดงานเกินกำหนด',
+});
+
+const removalVehicles = sum(data.removal, row => row.qty);
+const removalCustomers = unique(data.removal, row => row.customer);
+const removalStates = ['ถอดแล้ว', 'รอถอด', 'รอ PC นัดถอด'];
+const removed = sum(data.removal.filter(row => row.status === removalStates[0]), row => row.qty);
+const pending = removalVehicles - removed;
+const removalStatusRows = removalStates.map(label => {
+  const rows = data.removal.filter(row => row.status === label);
+  const vehicles = sum(rows, row => row.qty);
+  return [label, rows.length, vehicles, percent(vehicles, removalVehicles)];
+});
+metrics('removal-metrics', [
+  ['รถในรายงานงานถอด', n(removalVehicles), 'คัน', 'รวมทุกสถานะ', 'primary'],
+  ['ถอดแล้ว', n(removed), 'คัน', `${percent(removed, removalVehicles)} ของรถในรายงาน`, 'good'],
+  ['คงค้าง', n(pending), 'คัน', 'รวมรอถอดและรอ PC นัดถอด', 'warn'],
+  ['ลูกค้าในรายงาน', n(removalCustomers), 'ราย', `${n(data.removal.length)} รายการ`],
+]);
+const removalColors = [green, amber, blue];
+ringChart('removal-status-share', removalStatusRows.map(([label, , vehicles], i) => [label, vehicles, removalColors[i]]), 'คัน');
+byId('removal-status').innerHTML = table(['สถานะ', 'รายการ', 'คัน', '% ของรถ'], removalStatusRows, {numeric:[1,2,3], footer:['รวม',data.removal.length,removalVehicles,'100.00%']});
+barList('removal-models', grouped(data.removal, row => `${row.model} (${row.group})`, row => row.qty).map(([label, count]) => [label, count, label.endsWith('(GPS)') ? teal : blue]));
+const removalSalesRows = grouped(data.removal, row => row.sales, row => row.qty).map(([sales, total]) => {
+  const completed = sum(data.removal.filter(row => row.sales === sales && row.status === removalStates[0]), row => row.qty);
+  return [sales, completed, total - completed, total];
+}).sort((a, b) => b[2] - a[2] || b[3] - a[3]);
+byId('removal-sales').innerHTML = table(['ฝ่ายขาย', 'ถอดแล้ว (คัน)', 'คงค้าง (คัน)', 'รวม (คัน)'], removalSalesRows, {numeric:[1,2,3], footer:['รวม',removed,pending,removalVehicles]});
+detail('removal-detail', {
+  items: data.removal, filters: [['สถานะงาน', row => row.status], ['กลุ่มสินค้า', row => row.group], ['ฝ่ายขาย', row => row.sales]],
+  fields: row => [row.customer, row.group, row.model, row.sales, row.status],
+  toRow: row => [row.id, row.customer, row.group, row.model, row.sales, row.status, row.qty],
+  headers: ['ลำดับ', 'บริษัท / หน่วยงาน', 'กลุ่มสินค้า', 'รุ่นสินค้า', 'ฝ่ายขาย', 'สถานะงาน', 'รถ (คัน)'],
+  name: 'DEMO_Removal_November_2569.csv', settings: {numeric:[0,6],classes:{4:'nowrap'}, render:{5:value => `<span class="state${value === removalStates[0] ? ' done' : ''}">${escapeHtml(value)}</span>`}},
+  result: rows => `แสดง ${n(rows.length)} จาก ${n(data.removal.length)} รายการ · ลูกค้า ${n(unique(rows, row => row.customer))} ราย · รถ ${n(sum(rows, row => row.qty))} คัน`,
+  placeholder: 'บริษัท รุ่นสินค้า หรือฝ่ายขาย', tableLabel: 'ตารางรายละเอียดงานถอดอุปกรณ์',
+});
+
+const [won, lost, followup] = [1, 2, 3].map(index => sum(data.closed, row => row[index]));
+const decided = won + lost;
+const closedTotal = decided + followup;
+const currentRevenue = 2253820;
+const pastRevenue = 4727879;
+const revenue = currentRevenue + pastRevenue;
+metrics('closed-metrics', [
+  ['งานในรายงานผลขาย', n(closedTotal), 'งาน', `${n(decided)} งานที่ทราบผล และ ${n(followup)} งานติดตาม`, 'primary'],
+  ['ทราบผลการขายแล้ว', n(decided), 'งาน', `${n(won)} ขายได้ + ${n(lost)} ขายไม่ได้`],
+  ['ขายได้จากงานที่ทราบผล', percent(won, decided), '', `${n(won)} จาก ${n(decided)} งาน`, 'good'],
+  ['อยู่ระหว่างติดตามผล', n(followup), 'งาน', 'อยู่นอกฐานอัตราปิดการขาย'],
+]);
+ringChart('outcome-graph', [['ขายได้', won, green], ['ขายไม่ได้', lost, red]], 'งาน');
+byId('revenue-graph').innerHTML = `<div class="amount">${n(revenue)} <small>บาท</small></div>${stack([[currentRevenue, blue], [pastRevenue, teal]], revenue, `สัดส่วนยอดขายจากงานทดลองปี 2569 ${percent(currentRevenue, revenue)} และปี 2568 ${percent(pastRevenue, revenue)}`)}<div class="amount-rows"><div><span>จากงานทดลองปี 2569</span><strong>${n(currentRevenue)} บาท · ${percent(currentRevenue, revenue)}</strong></div><div><span>จากงานทดลองปี 2568 ที่ขายได้ปี 2569</span><strong>${n(pastRevenue)} บาท · ${percent(pastRevenue, revenue)}</strong></div></div>`;
+const closedRows = data.closed.map(row => [...row, row[1] + row[2] + row[3]]).sort((a, b) => b[3] - a[3] || b[4] - a[4]);
+detail('closed-detail', {
+  items: closedRows, fields: row => [row[0]], toRow: row => row,
+  headers: ['ฝ่ายขาย', 'ขายได้ (งาน)', 'ขายไม่ได้ (งาน)', 'ติดตามผล (งาน)', 'รวม (งาน)'],
+  name: 'DEMO_Closed_Sales_2569.csv', settings: {numeric:[1,2,3,4]},
+  result: rows => `แสดง ${n(rows.length)} จาก ${n(closedRows.length)} ชื่อฝ่ายขาย · ขายได้ ${n(sum(rows, row => row[1]))} · ขายไม่ได้ ${n(sum(rows, row => row[2]))} · ติดตาม ${n(sum(rows, row => row[3]))} · รวม ${n(sum(rows, row => row[4]))} งาน`,
+  placeholder: 'ชื่อฝ่ายขาย', tableLabel: 'ตารางผลการขายตามฝ่ายขาย',
+});
+
+const sourceOrder = ['annual', 'timing', 'november', 'overdue', 'removal', 'closed'];
+byId('source-links').innerHTML = sourceOrder.map(key => {
+  const {name, id} = data.sources.find(source => source.key === key);
+  return `<li><a href="https://chatgpt.com/library?file_id=${encodeURIComponent(id)}&amp;account_id=personal" target="_blank" rel="noopener noreferrer">${escapeHtml(name)}</a></li>`;
+}).join('');
+byId('print').addEventListener('click', () => window.print());
+
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+function showTab(id, focus = false) {
+  for (const tab of tabs) {
+    const selected = tab.getAttribute('aria-controls') === id;
+    tab.setAttribute('aria-selected', String(selected));
+    tab.tabIndex = selected ? 0 : -1;
+    byId(tab.getAttribute('aria-controls')).hidden = !selected;
+  }
+  if (focus) byId(`tab-${id}`).focus();
+}
+for (const tab of tabs) {
+  tab.addEventListener('click', () => showTab(tab.getAttribute('aria-controls')));
+  tab.addEventListener('keydown', event => {
+    const index = tabs.indexOf(tab);
+    const next = event.key === 'ArrowDown' || event.key === 'ArrowRight' ? (index + 1) % tabs.length
+      : event.key === 'ArrowUp' || event.key === 'ArrowLeft' ? (index - 1 + tabs.length) % tabs.length
+      : event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : index;
+    if (next !== index) { event.preventDefault(); showTab(tabs[next].getAttribute('aria-controls'), true); }
+  });
+}
+showTab('annual');
+
+</script>
+</body>
+</html>
