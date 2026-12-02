@@ -78,7 +78,8 @@ main>section{margin-bottom:42px;scroll-margin-top:22px}.section-head{display:fle
 .period-toolbar select,.period-toolbar input{padding:7px;border:1px solid var(--line);border-radius:7px;background:white;color:var(--ink);max-width:100%;font-size:13px}
 .period-tools details{margin-top:9px}.period-tools summary{font-weight:650;cursor:pointer}.period-tools .period-toolbar{margin-top:10px}.period-tools .note{margin:7px 0 0}
 .period-status{margin:7px 0 0;color:var(--teal);font-size:13px}.period-status.error{color:var(--red)}.empty-period{margin:0;color:var(--muted)}
-.period-empty>:not(.section-head):not(.empty-period){display:none!important}
+.period-empty>:not(.section-head):not(.empty-period):not(.installation-period){display:none!important}
+.installation-period{margin-bottom:14px}.installation-period .note{margin:8px 0 0}
 @media(max-width:610px){.period-toolbar label{max-width:100%}.period-tools .btn{white-space:normal}}
 </style>
 </head>
@@ -136,6 +137,14 @@ main>section{margin-bottom:42px;scroll-margin-top:22px}.section-head{display:fle
 </section>
 <section id="november" role="tabpanel" aria-labelledby="november-title tab-november" hidden>
   <div class="section-head"><div><h2 id="november-title">งานติดตั้งทดลองเดือนพฤศจิกายน</h2><p>สถานะงานตามตารางต้นทาง · ตัวเลข กราฟ และ CSV ใช้รายการที่แสดงตามตัวกรอง</p></div><span class="period">พ.ย. 2569</span></div>
+  <div class="panel installation-period skip-print">
+    <div class="period-toolbar">
+      <label>เดือนเริ่มต้น<select id="installation-start"></select></label>
+      <label>เดือนสิ้นสุด<select id="installation-end"></select></label>
+      <button type="button" id="installation-reset" class="btn">ใช้เดือนรายงาน</button>
+    </div>
+    <p id="installation-coverage" class="note" aria-live="polite"></p>
+  </div>
   <div id="november-controls" class="panel monthly-controls skip-print"></div>
   <div id="november-metrics" class="metrics"></div>
   <div class="split november-charts">
@@ -494,7 +503,6 @@ function detail(id, config) {
   update();
 }
 
-const monthLong = new Intl.DateTimeFormat('th-TH', {month: 'long', timeZone: 'UTC'});
 const monthYear = new Intl.DateTimeFormat('th-TH', {month: 'long', year: 'numeric', timeZone: 'UTC'});
 const shortDate = new Intl.DateTimeFormat('th-TH', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'});
 const reportDate = month => new Date(`${month}-01T00:00:00Z`);
@@ -524,45 +532,6 @@ ringChart('annual-sales-share', [
   ['ฝ่ายขาย 5 อันดับแรก', leadingSalesVehicles, blue],
   ['ฝ่ายขายรายอื่น', annualVehicles - leadingSalesVehicles, teal],
 ], 'คัน');
-
-const novemberRows = data.november.map(([customer, status, group, product, vehicles], index) => ({
-  id: index + 1, customer, status, group, product, vehicles,
-}));
-byId('november-title').textContent = `งานติดตั้งทดลองเดือน${monthLong.format(reportDate(period))}`;
-document.querySelector('#november .period').textContent = periodLabel;
-
-function renderNovember(rows) {
-  const total = sum(rows, row => row.vehicles);
-  const gps = sum(rows.filter(row => row.group === 'GPS'), row => row.vehicles);
-  const mdvr = total - gps;
-  const active = sum(rows.filter(row => row.status === 'ดำเนินการอยู่'), row => row.vehicles);
-  const pending = total - active;
-  metrics('november-metrics', [
-    ['รถในรายการ', n(total), 'คัน', 'รวมรถดำเนินการอยู่และรอติดตั้ง', 'primary'],
-    ['ลูกค้า DEMO', n(unique(rows, row => row.customer)), 'ราย', ''],
-    ['รายการงานทดลอง', n(rows.length), 'รายการ', 'นับตามแถวข้อมูล'],
-    ['รุ่นสินค้า', n(unique(rows, row => row.product)), 'รุ่น', ''],
-  ]);
-  ringChart('november-mix', [['GPS', gps, blue], ['MDVR', mdvr, teal]], 'คัน');
-  const status = [[`ดำเนินการอยู่ ${n(active)} คัน · ${percent(active, total)}`, green], [`รอติดตั้ง ${n(pending)} คัน · ${percent(pending, total)}`, amber]];
-  byId('november-status').innerHTML = `<div class="legend">${legend(status)}</div>${stack([[active, green], [pending, amber]], total, status.map(([label]) => label).join(' · '))}`;
-  const modelGroups = new Map(rows.map(row => [row.product, row.group]));
-  const models = grouped(rows, row => row.product, row => row.vehicles);
-  barList('november-products', models.map(([product, count]) => [product, count, modelGroups.get(product) === 'GPS' ? blue : teal]));
-  if (!models.length) byId('november-products').textContent = 'ไม่พบรุ่นสินค้าตามตัวกรอง';
-}
-
-detail('november-detail', {
-  items: novemberRows, controlsId: 'november-controls', onFilter: renderNovember,
-  filters: [['กลุ่มสินค้า', row => row.group], ['สถานะงาน', row => row.status]],
-  fields: row => [row.customer, row.product, row.group, row.status],
-  toRow: row => [row.id, row.customer, row.status, row.group, row.product, row.vehicles],
-  headers: ['ลำดับ', 'ลูกค้า', 'สถานะงาน', 'กลุ่มสินค้า', 'รุ่นสินค้า', 'รถ (คัน)'],
-  name: `DEMO_Installation_Detail_${period}.csv`,
-  settings: {numeric:[0,5], render:{2:value => `<span class="state${value === 'ดำเนินการอยู่' ? ' done' : ''}">${escapeHtml(value)}</span>`}},
-  result: rows => `แสดง ${n(rows.length)} จาก ${n(novemberRows.length)} รายการ · รถ ${n(sum(rows, row => row.vehicles))} คัน`,
-  placeholder: 'ชื่อลูกค้า หรือรุ่นสินค้า', tableLabel: 'ตารางรายละเอียดงานติดตั้งทดลอง',
-});
 
 const timing = data.timing.map(({period: month, early, middle, late}) => [monthYear.format(reportDate(month)), early, middle, late, early + middle + late]);
 const timingTotals = [1, 2, 3, 4].map(index => sum(timing, row => row[index]));
@@ -711,6 +680,52 @@ detail('closed-detail', {
 document.querySelector('#criteria tbody').innerHTML = data.criteria.map(([label, pass, fail]) => `<tr role="row"><th scope="row">${escapeHtml(label)}</th><td><span class="purchase-cell-caption" aria-hidden="true">มีโอกาสซื้อ</span>${escapeHtml(pass)}</td><td><span class="purchase-cell-caption" aria-hidden="true">ไม่ซื้อ</span>${escapeHtml(fail)}</td></tr>`).join('');
 }
 
+function renderNovember(rows) {
+  const total = sum(rows, row => row.vehicles);
+  const gps = sum(rows.filter(row => row.group === 'GPS'), row => row.vehicles);
+  const mdvr = total - gps;
+  const active = sum(rows.filter(row => row.status === 'ดำเนินการอยู่'), row => row.vehicles);
+  const pending = total - active;
+  metrics('november-metrics', [
+    ['รถในรายการ', n(total), 'คัน', 'รวมรถดำเนินการอยู่และรอติดตั้ง', 'primary'],
+    ['ลูกค้า DEMO', n(unique(rows, row => row.customer)), 'ราย', ''],
+    ['รายการงานทดลอง', n(rows.length), 'รายการ', 'นับตามแถวข้อมูล'],
+    ['รุ่นสินค้า', n(unique(rows, row => row.product)), 'รุ่น', ''],
+  ]);
+  ringChart('november-mix', [['GPS', gps, blue], ['MDVR', mdvr, teal]], 'คัน');
+  const status = [[`ดำเนินการอยู่ ${n(active)} คัน · ${percent(active, total)}`, green], [`รอติดตั้ง ${n(pending)} คัน · ${percent(pending, total)}`, amber]];
+  byId('november-status').innerHTML = `<div class="legend">${legend(status)}</div>${stack([[active, green], [pending, amber]], total, status.map(([label]) => label).join(' · '))}`;
+  const modelGroups = new Map(rows.map(row => [row.product, row.group]));
+  const models = grouped(rows, row => row.product, row => row.vehicles);
+  barList('november-products', models.map(([product, count]) => [product, count, modelGroups.get(product) === 'GPS' ? blue : teal]));
+  if (!models.length) byId('november-products').textContent = 'ไม่พบรุ่นสินค้าตามตัวกรอง';
+}
+
+function renderInstallationPeriod(monthlyRows, start, end) {
+  const startLabel = monthYear.format(reportDate(start));
+  const endLabel = monthYear.format(reportDate(end));
+  const range = start !== end;
+  byId('november-title').textContent = range ? 'งานติดตั้งทดลอง' : `งานติดตั้งทดลองเดือน${startLabel}`;
+  document.querySelector('#november .period').textContent = range ? `${startLabel} ถึง ${endLabel}` : startLabel;
+  const installationRows = monthlyRows.flatMap(([month, rows]) => {
+    const monthLabel = monthYear.format(reportDate(month));
+    return rows.map(([customer, status, group, product, vehicles]) => ({monthLabel, customer, status, group, product, vehicles}));
+  });
+
+  const installationItems = installationRows.map((row, index) => ({...row, id:index + 1}));
+  detail('november-detail', {
+    items: installationItems, controlsId: 'november-controls', onFilter: renderNovember,
+    filters: [['กลุ่มสินค้า', row => row.group], ['สถานะงาน', row => row.status]],
+    fields: row => [row.customer, row.product, row.group, row.status, row.monthLabel],
+    toRow: row => [range ? row.monthLabel : row.id, row.customer, row.status, row.group, row.product, row.vehicles],
+    headers: [range ? 'เดือนรายงาน' : 'ลำดับ', 'ลูกค้า', 'สถานะงาน', 'กลุ่มสินค้า', 'รุ่นสินค้า', 'รถ (คัน)'],
+    name: `DEMO_Installation_Detail_${range ? `${start}_to_${end}` : start}.csv`,
+    settings: {numeric:range ? [5] : [0,5], render:{2:value => `<span class="state${value === 'ดำเนินการอยู่' ? ' done' : ''}">${escapeHtml(value)}</span>`}},
+    result: rows => `แสดง ${n(rows.length)} จาก ${n(installationRows.length)} รายการ · รถ ${n(sum(rows, row => row.vehicles))} คัน`,
+    placeholder: 'ชื่อลูกค้า หรือรุ่นสินค้า', tableLabel: 'ตารางรายละเอียดงานติดตั้งทดลอง',
+  });
+}
+
 const purchaseCenter = [180, 110];
 const purchaseAxes = [[180, 30], [249.28, 150], [110.72, 150]];
 const purchasePolygon = points => points.map(point => point.join(',')).join(' ');
@@ -764,6 +779,9 @@ showTab('annual');
   const endpoint = database === 'vercel-pages' ? databaseUrl : '/api/reports';
   const periodSelect = byId('report-period');
   const status = byId('report-status');
+  const installationStart = byId('installation-start');
+  const installationEnd = byId('installation-end');
+  const installationSection = byId('november');
   const csvPicker = byId('period-csv-file');
   const backupPicker = byId('period-json-file');
   const sections = Array.from(document.querySelectorAll('main > [role="tabpanel"]'));
@@ -778,11 +796,14 @@ showTab('annual');
     if (saved) localArchive = reportModel.validateArchive(JSON.parse(saved));
   } catch { showStatus('อ่านข้อมูลที่บันทึกในเครื่องไม่ได้ กู้คืนเดือนอื่นได้ด้วยไฟล์สำรอง JSON', true); }
   let archive = localArchive;
+  let installationRange;
 
   for (const section of sections) {
     const empty = document.createElement('p');
     empty.className = 'empty-period panel';
-    empty.textContent = 'ยังไม่มีข้อมูลในเดือนนี้ ส่งออก CSV เพื่อดาวน์โหลดแบบกรอก แล้วนำเข้าจากแท็บนี้';
+    empty.textContent = section === installationSection
+      ? 'ยังไม่มีข้อมูลงานติดตั้งในช่วงที่เลือก'
+      : 'ยังไม่มีข้อมูลในเดือนนี้ ส่งออก CSV เพื่อดาวน์โหลดแบบกรอก แล้วนำเข้าจากแท็บนี้';
     empty.hidden = true;
     section.append(empty);
   }
@@ -793,22 +814,52 @@ showTab('annual');
     status.classList.toggle('error', error);
   }
 
+  function monthOption(value) {
+    const option = document.createElement('option');
+    option.value = value;
+    option.textContent = monthYear.format(reportDate(value));
+    return option;
+  }
+
+  function setPeriodEmpty(section, empty) {
+    section.classList.toggle('period-empty', empty);
+    section.querySelector('.empty-period').hidden = !empty;
+  }
+
+  function drawInstallation() {
+    const {periods, activePeriod} = archive;
+    if (!installationRange?.every(month => Object.hasOwn(periods, month))) {
+      installationRange = [activePeriod, activePeriod];
+    }
+    const [start, end] = installationRange;
+    installationStart.value = start;
+    installationEnd.value = end;
+    const monthlyRows = Object.entries(periods)
+      .filter(([month, data]) => month >= start && month <= end && Object.hasOwn(data, 'november'))
+      .sort(([left], [right]) => left.localeCompare(right))
+      .map(([month, data]) => [month, data.november]);
+    const monthNumber = month => Number(month.slice(0, 4)) * 12 + Number(month.slice(5));
+    const span = monthNumber(end) - monthNumber(start) + 1;
+    byId('installation-coverage').textContent = span > 1
+      ? `มีข้อมูล ${n(monthlyRows.length)} จาก ${n(span)} เดือน · ยอดรถและรายการรวมจากรายงานแต่ละเดือน`
+      : '';
+    renderInstallationPeriod(monthlyRows, start, end);
+    setPeriodEmpty(installationSection, monthlyRows.length === 0);
+  }
+
   function draw() {
     const period = archive.activePeriod;
     const datasets = archive.periods[period];
-    periodSelect.replaceChildren(...Object.keys(archive.periods).sort().reverse().map(value => {
-      const option = document.createElement('option');
-      option.value = value;
-      option.textContent = monthYear.format(reportDate(value));
-      return option;
-    }));
+    const months = Object.keys(archive.periods).sort().reverse();
+    for (const select of [periodSelect, installationStart, installationEnd]) {
+      select.replaceChildren(...months.map(monthOption));
+    }
     periodSelect.value = period;
     renderReport(reportModel.renderData(datasets), period);
     for (const section of sections) {
-      const empty = !Object.hasOwn(datasets, section.id);
-      section.classList.toggle('period-empty', empty);
-      section.querySelector('.empty-period').hidden = !empty;
+      if (section !== installationSection) setPeriodEmpty(section, !Object.hasOwn(datasets, section.id));
     }
+    drawInstallation();
     updateControls();
   }
 
@@ -821,7 +872,10 @@ showTab('annual');
     byId('disconnect-database').disabled = busy;
     byId('connect-database').querySelector('button[type="submit"]').disabled = busy || Boolean(session) || !endpoint;
     byId('database-key').disabled = busy || Boolean(session) || !endpoint;
-    byId('period-csv-guide').textContent = reportModel.specs[activeTab].guide;
+    const guide = reportModel.specs[activeTab].guide;
+    byId('period-csv-guide').textContent = activeTab === 'november'
+      ? `CSV สำหรับนำเข้าและส่งออกใช้เดือนรายงานด้านบน (${monthYear.format(reportDate(archive.activePeriod))}) · ${guide}`
+      : guide;
   }
 
   function persistLocal(next) {
@@ -845,6 +899,7 @@ showTab('annual');
   async function saveCandidate(next, done) {
     const verified = reportModel.validateArchive(next);
     if (new Blob([JSON.stringify(verified)]).size > reportModel.limit) throw new Error('ข้อมูลรวมเกิน 2 MB กรุณาเก็บไฟล์สำรองและลดจำนวนรายการ');
+    const changedMonth = verified.activePeriod !== archive.activePeriod;
     if (sharedMode) {
       if (!session) throw new Error('กรุณาเชื่อมต่อฐานข้อมูลก่อน');
       const saved = await requestDatabase(session.token,{revision:session.revision,archive:verified});
@@ -856,6 +911,7 @@ showTab('annual');
       localArchive = archive = verified;
       showStatus(persisted ? `${done} · บันทึกในเบราว์เซอร์นี้แล้ว` : `${done} · เบราว์เซอร์บันทึกไม่ได้ กรุณาส่งออกไฟล์สำรองก่อนปิดหน้า`, !persisted);
     }
+    if (changedMonth) installationRange = undefined;
     draw();
   }
 
@@ -902,9 +958,26 @@ showTab('annual');
   });
   periodSelect.addEventListener('change', () => {
     archive = {...archive,activePeriod:periodSelect.value};
+    installationRange = undefined;
     if (!sharedMode) { localArchive = archive; persistLocal(archive); }
     showStatus('');
     draw();
+  });
+  installationStart.addEventListener('change', () => {
+    const start = installationStart.value;
+    const end = installationEnd.value;
+    installationRange = [start, end < start ? start : end];
+    drawInstallation();
+  });
+  installationEnd.addEventListener('change', () => {
+    const start = installationStart.value;
+    const end = installationEnd.value;
+    installationRange = [start > end ? end : start, end];
+    drawInstallation();
+  });
+  byId('installation-reset').addEventListener('click', () => {
+    installationRange = undefined;
+    drawInstallation();
   });
   byId('create-report-period').addEventListener('click', () => run(async () => {
     const period = byId('new-report-period').value;
@@ -959,6 +1032,7 @@ showTab('annual');
       const loaded = result.archive ? reportModel.validateArchive(result.archive) : baseline;
       session = {token,revision:result.revision};
       archive = loaded;
+      installationRange = undefined;
       byId('database-state').textContent = 'เชื่อมต่อฐานข้อมูลแล้ว การนำเข้าและเพิ่มเดือนจะบันทึกส่วนกลาง';
       showStatus('เชื่อมต่อฐานข้อมูลสำเร็จ');
       draw();
@@ -967,6 +1041,7 @@ showTab('annual');
   byId('disconnect-database').addEventListener('click', () => {
     session = undefined;
     archive = localArchive;
+    installationRange = undefined;
     byId('database-state').textContent = 'เชื่อมต่อก่อนแก้ไข เพื่อให้ข้อมูลที่นำเข้าใช้งานร่วมกันได้';
     showStatus('ตัดการเชื่อมต่อแล้ว');
     draw();
