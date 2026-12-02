@@ -66,6 +66,14 @@ main>section{margin-bottom:42px;scroll-margin-top:22px}.section-head{display:fle
 #november-products .track{height:12px}#november-products{gap:9px}
 .timing-month .bar-row{grid-template-columns:65px minmax(0,1fr) 24px;gap:8px}
 @media(max-width:700px){.november-charts{grid-template-columns:minmax(0,1fr)}.bar-row{grid-template-columns:108px minmax(0,1fr) 24px}}
+.purchase-rule{display:flex;align-items:center;justify-content:space-between;gap:14px 25px;flex-wrap:wrap;margin-bottom:16px;padding:14px 18px;border-radius:12px;background:#e5f4ef;border:1px solid #cce6dc;color:#174d46}
+.purchase-rule strong{font-size:16px}.purchase-rule span{font-size:13px}
+.purchase-table .table-wrap{margin-top:10px}.purchase-table table{font-size:14px}.purchase-table th,.purchase-table td{padding:12px 10px;white-space:normal}.purchase-table tbody th{width:25%;color:var(--ink)}
+.purchase-table thead th:nth-child(2){color:#136241}.purchase-table thead th:nth-child(3){color:#903821}.purchase-cell-caption{display:none}
+.purchase-examples{margin-top:18px}.purchase-examples h3{font-size:17px;margin:0}.purchase-examples .split{margin-top:10px}
+.purchase-example{border-top:3px solid #087b68}.purchase-example[data-case="budget"]{border-top-color:#a75017}.purchase-example p{margin:4px 0 0;color:var(--muted);font-size:13px}.purchase-example svg{display:block;width:100%;max-width:360px;height:auto;margin:7px auto 0}.purchase-example svg text{fill:var(--ink);font:16px Tahoma,sans-serif}
+@media(max-width:610px){.purchase-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.purchase-table tbody tr{display:grid;grid-template-columns:minmax(0,1fr);padding:10px 0;border-bottom:1px solid var(--line)}.purchase-table tbody th,.purchase-table tbody td{width:auto;padding:4px 0;border:0}.purchase-cell-caption{display:block;font-size:12px;color:var(--muted);font-weight:650}}
+@media print{.purchase-example,.purchase-table{break-inside:avoid}.purchase-example svg{max-width:285px}}
 </style>
 </head>
 <body>
@@ -82,6 +90,7 @@ main>section{margin-bottom:42px;scroll-margin-top:22px}.section-head{display:fle
   <button id="tab-overdue" type="button" role="tab" aria-controls="overdue" aria-selected="false" tabindex="-1">งานเกินกำหนด</button>
   <button id="tab-removal" type="button" role="tab" aria-controls="removal" aria-selected="false" tabindex="-1">งานถอดอุปกรณ์</button>
   <button id="tab-closed" type="button" role="tab" aria-controls="closed" aria-selected="false" tabindex="-1">ผลการขาย</button>
+  <button id="tab-criteria" type="button" role="tab" aria-controls="criteria" aria-selected="false" tabindex="-1">เกณฑ์การตัดสินใจซื้อ</button>
 </nav><p class="side-note">เลือกหัวข้อเพื่อดูรายละเอียด</p></aside>
 <main>
 <section id="annual" role="tabpanel" aria-labelledby="annual-title tab-annual">
@@ -143,6 +152,27 @@ main>section{margin-bottom:42px;scroll-margin-top:22px}.section-head{display:fle
   </div>
   <article class="panel" style="margin-top:18px"><h3>ผลลัพธ์จำแนกตามฝ่ายขาย</h3><p class="sub" id="sales-chart-summary"></p><div class="legend" id="sales-chart-legend"></div><div class="sales-chart" id="sales-chart"></div><p class="note" id="sales-chart-scale"></p></article>
   <article class="panel detail"><h3>รายละเอียดผลการขายตามฝ่ายขาย</h3><p class="sub">เรียงตามจำนวนงานติดตามผล แล้วตามจำนวนงานทั้งหมด · ข้อมูลต้นทางแจกแจงถึงระดับฝ่ายขาย</p><div id="closed-detail"></div></article>
+</section>
+<section id="criteria" role="tabpanel" aria-labelledby="criteria-title tab-criteria" hidden>
+  <div class="section-head"><div><h2 id="criteria-title">เกณฑ์การตัดสินใจซื้อหลังทดลอง DEMO</h2><p>ประเมินจากผลทดลอง ข้อเสนอราคา และ SLA ที่ลูกค้ากำหนด</p></div></div>
+  <div class="purchase-rule"><strong>ผ่านครบทั้ง 3 มิติ มีโอกาสซื้อ</strong><span>หากไม่ผ่านข้อใดข้อหนึ่ง ให้บันทึกข้อนั้นเป็นเหตุผลที่ไม่ซื้อ</span></div>
+  <article class="panel purchase-table"><h3>ตารางเกณฑ์การตัดสินใจซื้อ</h3><div class="table-wrap">
+    <table aria-label="ตารางเกณฑ์การตัดสินใจซื้อหลังทดลอง DEMO" role="table">
+      <thead role="rowgroup"><tr role="row"><th scope="col">มิติการตัดสินใจ</th><th scope="col">มีโอกาสซื้อ</th><th scope="col">ไม่ซื้อ</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><th scope="row">ตอบโจทย์การทำงาน</th><td><span class="purchase-cell-caption" aria-hidden="true">มีโอกาสซื้อ</span>ระบบตอบสนองความต้องการและแก้ปัญหาการทำงานของลูกค้าได้</td><td><span class="purchase-cell-caption" aria-hidden="true">ไม่ซื้อ</span>ระบบไม่สามารถแก้ปัญหาหลักหรือไม่ตอบโจทย์การใช้งานจริง</td></tr>
+        <tr role="row"><th scope="row">ราคาและความคุ้มค่า</th><td><span class="purchase-cell-caption" aria-hidden="true">มีโอกาสซื้อ</span>ค่าใช้จ่ายรวมอยู่ในงบ และลูกค้าเห็นว่าคุ้มกับผลที่ได้รับ</td><td><span class="purchase-cell-caption" aria-hidden="true">ไม่ซื้อ</span>ค่าใช้จ่ายรวมเกินงบที่ลูกค้าอนุมัติ</td></tr>
+        <tr role="row"><th scope="row">ความมั่นใจในบริการหลังการขาย</th><td><span class="purchase-cell-caption" aria-hidden="true">มีโอกาสซื้อ</span>ผู้ให้บริการทำได้ตาม SLA ที่ลูกค้าต้องการ</td><td><span class="purchase-cell-caption" aria-hidden="true">ไม่ซื้อ</span>ผู้ให้บริการทำตาม SLA ที่ลูกค้ากำหนดไม่ได้</td></tr>
+      </tbody>
+    </table>
+  </div></article>
+  <div class="purchase-examples">
+    <h3>Radar Chart ตัวอย่างการประเมิน</h3><p class="sub">1 = ผ่านเกณฑ์ · 0 = ไม่ผ่านเกณฑ์</p>
+    <div class="split">
+      <article class="panel purchase-example" data-case="pass"><h4 style="margin:0">ผ่านครบ 3 มิติ · มีโอกาสซื้อ</h4><p>แก้ปัญหาได้ · อยู่ในงบ · ทำได้ตาม SLA</p><svg viewBox="0 0 360 224" role="img" aria-label="ผ่านทั้งสามมิติ แต่ละแกนมีค่าเท่ากับหนึ่ง"></svg></article>
+      <article class="panel purchase-example" data-case="budget"><h4 style="margin:0">ตัวอย่างเกินงบ · ไม่ซื้อ</h4><p>แก้ปัญหาได้ · เกินงบ · ทำได้ตาม SLA</p><svg viewBox="0 0 360 224" role="img" aria-label="ผ่านด้านการทำงานและ SLA ส่วนด้านราคาและความคุ้มค่ามีค่าเป็นศูนย์"></svg></article>
+    </div>
+  </div>
 </section>
 </main>
 </div>
@@ -446,6 +476,24 @@ detail('closed-detail', {
   result: rows => `แสดง ${n(rows.length)} จาก ${n(closedRows.length)} ชื่อฝ่ายขาย · ขายได้ ${n(sum(rows, row => row[1]))} · ขายไม่ได้ ${n(sum(rows, row => row[2]))} · ติดตาม ${n(sum(rows, row => row[3]))} · รวม ${n(sum(rows, row => row[4]))} งาน`,
   placeholder: 'ชื่อฝ่ายขาย', tableLabel: 'ตารางผลการขายตามฝ่ายขาย',
 });
+
+const purchaseCenter = [180, 110];
+const purchaseAxes = [[180, 30], [249.28, 150], [110.72, 150]];
+const purchasePolygon = points => points.map(point => point.join(',')).join(' ');
+const purchaseGuides = purchaseAxes.map(([x, y]) => `<line x1="180" y1="110" x2="${x}" y2="${y}"/>`).join('');
+for (const example of document.querySelectorAll('.purchase-example')) {
+  const passes = example.dataset.case === 'pass';
+  const color = passes ? '#087b68' : '#a75017';
+  const values = passes ? purchaseAxes : [purchaseAxes[0], purchaseCenter, purchaseAxes[2]];
+  const markers = values.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.5" fill="white" stroke="${color}" stroke-width="2.5"/>`).join('');
+  example.querySelector('svg').innerHTML = `<g fill="none" stroke="#adbfca" stroke-width="1.3"><polygon points="${purchasePolygon(purchaseAxes)}"/>${purchaseGuides}</g>
+    <polygon points="${purchasePolygon(values)}" fill="${color}" fill-opacity=".13" stroke="${color}" stroke-width="2.5" ${passes ? '' : 'stroke-dasharray="5 4"'}/>${markers}
+    <text x="180" y="17" text-anchor="middle">ตอบโจทย์การทำงาน</text>
+    <text x="88" y="181" text-anchor="middle">บริการหลังการขาย</text><text x="88" y="201" text-anchor="middle">ตาม SLA</text>
+    <text x="273" y="181" text-anchor="middle">ราคาและความคุ้มค่า</text>
+    <text x="192" y="43">1</text><text x="94" y="143">1</text>
+    ${passes ? '<text x="258" y="143">1</text><text x="188" y="129">0</text>' : '<circle cx="249.28" cy="150" r="4" fill="white" stroke="#adbfca" stroke-width="1.3"/><text x="193" y="106">0 · เกินงบ</text>'}`;
+}
 
 byId('print').addEventListener('click', () => window.print());
 
