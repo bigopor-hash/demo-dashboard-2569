@@ -45,6 +45,19 @@ main>section{margin-bottom:42px;scroll-margin-top:22px}.section-head{display:fle
 .mast h1{font-size:clamp(22px,2.7vw,36px)}.mast p{margin:5px 0 0;font-size:14px}
 @media(max-width:610px){.mast-top{grid-template-columns:minmax(0,1fr) auto;gap:10px 14px;padding:12px 0 18px}.mast-content{grid-row:2;grid-column:1/-1;border-left:0;padding:0}.mast-top .btn{grid-row:1;grid-column:2}.mast p{font-size:13px}}
 @media print{.mast-content{padding-left:12px}.mast-top{padding-bottom:8px}.brand-label{font-size:10px}}
+.sales-chart{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 26px;margin-top:16px}
+.sales-chart-column{display:grid;align-content:start;gap:9px;min-width:0}
+.sales-chart-row{display:grid;grid-template-columns:minmax(88px,1fr) minmax(0,2.4fr) 22px;gap:9px;align-items:center;font-size:13px;break-inside:avoid}
+.sales-chart-row>strong{text-align:right;font-variant-numeric:tabular-nums}
+.sales-chart-bar{display:flex;overflow:hidden;height:24px;border-radius:5px;background:#eaf0f6;color:white;font-size:12px;font-variant-numeric:tabular-nums}
+.sales-chart-bar span{display:grid;place-items:center;font-weight:650}
+@media(max-width:1050px){.sales-chart{grid-template-columns:minmax(0,1fr)}}
+.timing-month{display:grid;grid-template-columns:105px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.timing-month:last-child{border-bottom:0}.timing-month h4{margin:0;font-size:14px}.timing-month small{color:var(--muted)}
+.timing-month .bars{gap:6px}.timing-month .bar-row,.timing-axis{display:grid;grid-template-columns:65px minmax(0,1fr) 24px;gap:8px}.timing-month .track,.timing-shares .track{height:13px}
+.timing-axis{margin-left:115px;color:var(--muted);font-size:11px}.timing-axis>div{grid-column:2;display:flex;justify-content:space-between}
+.timing-shares{display:grid;gap:12px;margin-top:14px}.timing-share-label{display:flex;justify-content:space-between;gap:0 10px;flex-wrap:wrap;font-size:13px;margin-bottom:4px}.timing-share-label strong{font-variant-numeric:tabular-nums}
+@media(max-width:620px){.timing-month{grid-template-columns:minmax(0,1fr);gap:6px}.timing-month small{display:inline-block}.timing-axis{margin-left:0}}
 </style>
 </head>
 <body>
@@ -75,9 +88,9 @@ main>section{margin-bottom:42px;scroll-margin-top:22px}.section-head{display:fle
 <section id="timing" role="tabpanel" aria-labelledby="timing-title tab-timing" hidden>
   <div class="section-head"><div><h2 id="timing-title">คำขอเปิดงานตามช่วงของเดือน</h2><p>นับรายการตามวันเปิดงาน DEMO ในตารางต้นทาง</p></div><span class="period">ก.ค.–พ.ย. 2569</span></div>
   <div class="metrics three" id="timing-metrics"></div>
-  <div class="split" id="timing-split">
-    <article class="panel"><h3>สัดส่วนคำขอตามช่วงวันที่</h3><div id="timing-share"></div><div class="chart-divider"><h4>จำนวนคำขอเปิดงานรายเดือน</h4><p class="sub">ความยาวแท่งเทียบกับเดือนที่มีคำขอสูงสุด · หน่วย รายการ</p><div id="timing-legend" class="legend"></div><div id="timing-bars"></div></div></article>
-    <article class="panel"><h3>รายละเอียดรายเดือน</h3><div class="table-wrap" tabindex="0" aria-label="ตารางรายละเอียดคำขอเปิดงาน" id="timing-table"></div><p class="note">รายการ 117 เปิดงานวันที่ 31 ส.ค. จึงนับในเดือนสิงหาคม ส่วนรายการเดือนกันยายน 1 รายการที่ไม่ระบุวันเปิดงานอยู่นอกฐาน 61 รายการ</p></article>
+  <div class="split wide-left" id="timing-split">
+    <article class="panel"><h3>จำนวนคำขอแยกตามช่วงของเดือน</h3><div id="timing-legend" class="legend"></div><div id="timing-bars"></div><div id="timing-axis" class="timing-axis" aria-hidden="true"></div><p class="note">หน่วย รายการ</p></article>
+    <article class="panel"><h3>สัดส่วนช่วงเวลาขอเปิดงาน</h3><div id="timing-share-bars" class="timing-shares"></div><div class="chart-divider"><h4>ตารางเปรียบเทียบรายเดือน</h4><div class="table-wrap" tabindex="0" aria-label="ตารางรายละเอียดคำขอเปิดงาน" id="timing-table"></div><p class="note">รายการ 117 เปิดงานวันที่ 31 ส.ค. จึงนับในเดือนสิงหาคม ส่วนรายการเดือนกันยายน 1 รายการที่ไม่ระบุวันเปิดงานอยู่นอกฐาน 61 รายการ</p></div><div id="timing-share" class="chart-divider"></div></article>
   </div>
 </section>
 <section id="november" role="tabpanel" aria-labelledby="november-title tab-november" hidden>
@@ -118,6 +131,7 @@ main>section{margin-bottom:42px;scroll-margin-top:22px}.section-head{display:fle
     <article class="panel"><h3>สัดส่วนผลการปิดการขาย</h3><p class="sub">ฐานเฉพาะงานที่ทราบผลแล้ว 67 งาน</p><div id="outcome-graph"></div><p class="note">งานรอติดตามผล 21 งานอยู่นอกฐานคำนวณอัตราปิดการขาย จาก 88 งานในรายงานผลขาย</p></article>
     <article class="panel"><h3>ยอดขายที่เกิดขึ้นในปี 2569</h3><div id="revenue-graph"></div></article>
   </div>
+  <article class="panel" style="margin-top:18px"><h3>ผลลัพธ์จำแนกตามฝ่ายขาย</h3><p class="sub" id="sales-chart-summary"></p><div class="legend" id="sales-chart-legend"></div><div class="sales-chart" id="sales-chart"></div><p class="note" id="sales-chart-scale"></p></article>
   <article class="panel detail"><h3>รายละเอียดผลการขายตามฝ่ายขาย</h3><p class="sub">เรียงตามจำนวนงานติดตามผล แล้วตามจำนวนงานทั้งหมด · ข้อมูลต้นทางแจกแจงถึงระดับฝ่ายขาย</p><div id="closed-detail"></div></article>
 </section>
 </main>
@@ -300,16 +314,24 @@ const timing = data.timing.map(({name, early, middle, late}) => [name, early, mi
 const timingTotals = [1, 2, 3, 4].map(index => sum(timing, row => row[index]));
 const timingMax = Math.max(...timing.map(row => row[4]));
 const [early, middle, late, openings] = timingTotals;
-ringChart('timing-share', [
-  ['วันที่ 1–10', early, blue], ['วันที่ 11–20', middle, teal], ['วันที่ 21–สิ้นเดือน', late, amber],
-], 'รายการ');
+const timingPeriods = [['ต้นเดือน', '1–10', blue], ['กลางเดือน', '11–20', teal], ['ปลายเดือน', '21–สิ้นเดือน', '#7949ac']];
+const timingGroups = timingPeriods.map(([label, dates, color], i) => [`${label} (${dates})`, timingTotals[i], color]);
+ringChart('timing-share', timingGroups, 'รายการ');
 metrics('timing-metrics', [
   ['คำขอที่มีวันเปิดงาน', n(openings), 'รายการ', 'รวม 5 เดือนตามตาราง', 'primary'],
   ['ช่วงกลางเดือน', n(middle), 'รายการ', `${percent(middle, openings)} ของรายการที่ระบุวัน`],
   ['เดือนที่มีคำขอสูงสุด', n(timingMax), 'รายการ', timing.find(row => row[4] === timingMax)[0] + ' 2569'],
 ]);
-byId('timing-legend').innerHTML = legend([['วันที่ 1–10', blue], ['วันที่ 11–20', teal], ['วันที่ 21–สิ้นเดือน', amber]]);
-byId('timing-bars').innerHTML = timing.map(([label, first, mid, last, total]) => `<div class="stack-row"><span>${label}</span>${stack([[first, blue], [mid, teal], [last, amber]], timingMax, `${label} ต้นเดือน ${first} กลางเดือน ${mid} ปลายเดือน ${last} รายการ`)}<strong>${total}</strong></div>`).join('');
+const timingPeak = Math.max(...timing.flatMap(row => row.slice(1, 4)));
+const timingScale = Math.max(10, Math.ceil(timingPeak / 10) * 10);
+byId('timing-legend').innerHTML = legend(timingGroups.map(([label, , color]) => [label, color]));
+byId('timing-bars').innerHTML = timing.map(([month, first, mid, last, total]) => {
+  const counts = [first, mid, last];
+  const bars = timingPeriods.map(([label, , color], i) => `<div class="bar-row"><span>${label}</span><div class="track" aria-hidden="true"><i style="--bar:${color};width:${100 * counts[i] / timingScale}%"></i></div><strong>${n(counts[i])}</strong></div>`).join('');
+  return `<div class="timing-month"><div><h4>${escapeHtml(month)}</h4><small>รวม ${n(total)} รายการ</small></div><div class="bars">${bars}</div></div>`;
+}).join('');
+byId('timing-axis').innerHTML = `<div>${Array.from({length:6}, (_, i) => `<span>${n(i * timingScale / 5)}</span>`).join('')}</div>`;
+byId('timing-share-bars').innerHTML = timingGroups.map(([label, value, color]) => `<div><div class="timing-share-label"><span>${label}</span><strong>${n(value)} รายการ · ${percent(value, openings)}</strong></div><div class="track" aria-hidden="true"><i style="--bar:${color};width:${percent(value, openings)}"></i></div></div>`).join('');
 byId('timing-table').innerHTML = table(['เดือน', '1–10', '11–20', '21–สิ้นเดือน', 'รวม'], timing, {numeric:[1,2,3,4], footer:['รวม',early,middle,late,openings]});
 
 const overdueVehicles = sum(data.overdue, row => row[2]);
@@ -390,7 +412,23 @@ metrics('closed-metrics', [
 ]);
 ringChart('outcome-graph', [['ขายได้', won, green], ['ขายไม่ได้', lost, red]], 'งาน');
 byId('revenue-graph').innerHTML = `<div class="amount">${n(revenue)} <small>บาท</small></div>${stack([[currentRevenue, blue], [pastRevenue, teal]], revenue, `สัดส่วนยอดขายจากงานทดลองปี 2569 ${percent(currentRevenue, revenue)} และปี 2568 ${percent(pastRevenue, revenue)}`)}<div class="amount-rows"><div><span>จากงานทดลองปี 2569</span><strong>${n(currentRevenue)} บาท · ${percent(currentRevenue, revenue)}</strong></div><div><span>จากงานทดลองปี 2568 ที่ขายได้ปี 2569</span><strong>${n(pastRevenue)} บาท · ${percent(pastRevenue, revenue)}</strong></div></div>`;
-const closedRows = data.closed.map(row => [...row, row[1] + row[2] + row[3]]).sort((a, b) => b[3] - a[3] || b[4] - a[4]);
+const salesRows = data.closed.map(([name, sold, unsold, waiting]) => [name, sold, unsold, waiting, sold + unsold + waiting]);
+const salesScale = Math.max(1, ...salesRows.map(row => row[4]));
+const salesStatuses = [['ขายได้', green], ['ขายไม่ได้', red], ['ติดตามผลการขาย', '#7949ac']];
+byId('sales-chart-summary').textContent = `รวม ${n(closedTotal)} งาน รวมงานติดตามผล · เรียงตามรายงานต้นทาง`;
+byId('sales-chart-legend').innerHTML = legend(salesStatuses);
+byId('sales-chart-scale').textContent = `ตัวเลขท้ายแถวคือจำนวนงานรวม · ความยาวแท่งใช้สเกล 0–${n(salesScale)} งานทุกแถว`;
+const salesMidpoint = Math.ceil(salesRows.length / 2);
+byId('sales-chart').innerHTML = [salesRows.slice(0, salesMidpoint), salesRows.slice(salesMidpoint)].map(rows => {
+  const bars = rows.map(([name, sold, unsold, waiting, total]) => {
+    const counts = [sold, unsold, waiting];
+    const description = salesStatuses.map(([label], i) => `${label} ${n(counts[i])} งาน`).join(' · ');
+    const segments = salesStatuses.map(([, color], i) => counts[i] > 0 ? `<span style="width:${100 * counts[i] / salesScale}%;background:${color}">${n(counts[i])}</span>` : '').join('');
+    return `<div class="sales-chart-row"><span>${escapeHtml(name)}</span><div class="sales-chart-bar" role="img" aria-label="${escapeHtml(description)}">${segments}</div><strong>${n(total)}</strong></div>`;
+  }).join('');
+  return `<div class="sales-chart-column">${bars}</div>`;
+}).join('');
+const closedRows = salesRows.slice().sort((a, b) => b[3] - a[3] || b[4] - a[4]);
 detail('closed-detail', {
   items: closedRows, fields: row => [row[0]], toRow: row => row,
   headers: ['ฝ่ายขาย', 'ขายได้ (งาน)', 'ขายไม่ได้ (งาน)', 'ติดตามผล (งาน)', 'รวม (งาน)'],
