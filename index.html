@@ -1132,7 +1132,9 @@ showTab('annual');
       ['เสร็จสิ้นเพื่อเปิดงาน', n(demo + project), 'งาน', `DEMO ${n(demo)} · Project ${n(project)}`, 'good'],
       ['รอนำเสนอ', n(waiting), 'งาน', `${percent(waiting, rows.length)} ของงานที่แสดง`],
     ]);
-    barList('sales-support-status', statuses.map(([key,label,color]) => [label,byStatus.get(key) ?? 0,color]));
+    const statusBars = statuses.map(([key,label,color]) => [label,byStatus.get(key) ?? 0,color]);
+    statusBars.sort((left, right) => right[1] - left[1]);
+    barList('sales-support-status', statusBars);
     ringChart('sales-support-types', types.map(([key,label,color]) => [label,byType.get(key) ?? 0,color]), 'งาน');
   }
   detail('sales-support-detail', {
